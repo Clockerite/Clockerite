@@ -8,26 +8,27 @@
       class="liquid-glass w-full rounded-full border border-border bg-surface-raised py-4 pl-6 pr-14 text-sm text-text-primary shadow-[var(--shadow-card)] outline-none transition-all duration-300 placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,99,235,0.18),0_5px_15px_rgba(0,0,0,0.10)]"
     />
 
-    <button
-      type="button"
-      aria-label="Search"
-      class="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 rounded-full bg-accent text-white transition-transform hover:scale-105 items-center justify-center"
-    >
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="11" cy="11" r="8" />
-        <path d="m21 21-4.35-4.35" />
-      </svg>
-    </button>
+  <button
+  type="button"
+  aria-label="Search"
+  data-sound="click"
+  class="liquid-search-button absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 rounded-full bg-accent text-white transition-transform hover:scale-105 items-center justify-center"
+>
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.35-4.35" />
+  </svg>
+</button>
 
   </div>
 </div>
@@ -40,6 +41,83 @@
   .site-search-inner {
     width: 100%;
   }
+
+
+  /*
+    ==========================================================
+    LIQUID GLASS — SEARCH ICON BUBBLE
+    ==========================================================
+
+    IMPORTANT:
+    This effect ONLY exists when Liquid Glass is enabled.
+  */
+
+  [data-liquid="true"] .search-icon {
+    overflow: hidden;
+    isolation: isolate;
+
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.28),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.10),
+      0 2px 6px rgba(37, 99, 235, 0.12);
+  }
+
+
+  /*
+    Soft curved reflection.
+  */
+
+  [data-liquid="true"] .search-icon::before {
+    content: "";
+
+    position: absolute;
+    inset: 1px;
+
+    border-radius: inherit;
+
+    pointer-events: none;
+
+    background:
+      radial-gradient(
+        ellipse 70% 45% at 30% 18%,
+        rgba(255, 255, 255, 0.30),
+        rgba(255, 255, 255, 0.08) 45%,
+        transparent 72%
+      );
+
+    opacity: 0.65;
+  }
+
+
+  /*
+    Keep the search icon above the reflection.
+  */
+
+  [data-liquid="true"] .search-icon svg {
+    position: relative;
+    z-index: 1;
+  }
+
+
+  /*
+    ==========================================================
+    LIQUID GLASS — DARK MODE
+    ==========================================================
+  */
+
+  [data-theme="dark"][data-liquid="true"] .search-icon {
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.20),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.18),
+      0 2px 7px rgba(139, 92, 246, 0.14);
+  }
+
+
+  /*
+    ==========================================================
+    RESPONSIVE
+    ==========================================================
+  */
 
   @media (max-width: 950px) {
     .site-search {

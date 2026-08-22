@@ -2,9 +2,11 @@
 import Profile from "../elements/Profile.astro";
 import SocialLinks from "../elements/SocialLinks.astro";
 import Identity from "../elements/Identity.astro";
+import Badges from "../elements/Badges.astro";
 import Description from "../elements/Description.astro";
 import ContactLinks from "../elements/ContactLinks.astro";
 import Search from "../elements/Search.astro";
+import SkillBadges from "../elements/SkillBadges.astro";
 ---
 
 <div class="hero-layout">
@@ -19,6 +21,14 @@ import Search from "../elements/Search.astro";
 
   <div class="hero-identity">
     <Identity />
+  </div>
+
+  <div class="hero-badges">
+    <Badges />
+  </div>
+
+  <div class="hero-skill-badges">
+    <SkillBadges />
   </div>
 
   <div class="hero-search">
@@ -39,7 +49,7 @@ import Search from "../elements/Search.astro";
   .hero-layout {
     position: relative;
     width: 100%;
-    min-height: 680px;
+    min-height: 610px;
   }
 
 
@@ -65,6 +75,18 @@ import Search from "../elements/Search.astro";
     left: 0;
   }
 
+  .hero-badges {
+    position: absolute;
+    top: 360px;
+    left: 0;
+  }
+
+  .hero-skill-badges {
+    position: absolute;
+    top: 420px;
+    left: -5px;
+  }
+
   .hero-search {
     position: absolute;
     top: 315px;
@@ -74,14 +96,14 @@ import Search from "../elements/Search.astro";
 
   .hero-description {
     position: absolute;
-    top: 455px;
-    left: 0;
+    top: 460px;
+    left: 2px;
   }
 
   .hero-contact {
     position: absolute;
-    top: 580px;
-    left: 0;
+    top: 575px;
+    left: 2px;
   }
 
 
@@ -127,6 +149,11 @@ import Search from "../elements/Search.astro";
       margin-top: 0.5rem;
     }
 
+    /* Hidden on mobile for now */
+    .hero-badges {
+      display: none;
+    }
+
     .hero-search {
       position: relative;
       top: auto;
@@ -161,6 +188,25 @@ import Search from "../elements/Search.astro";
       width: 100%;
 
       margin-top: 1.25rem;
+    }
+
+    .hero-skill-badges {
+      position: relative;
+      top: auto;
+      left: auto;
+      order: 7;
+
+      width: 100%;
+
+      margin-top: 1.5rem;
+
+      padding-top: 1rem;
+
+      border-top: 3px solid rgba(37, 99, 235, 0.3);
+    }
+
+    :global([data-theme="dark"]) .hero-skill-badges {
+      border-top-color: rgba(139, 92, 246, 0.3);
     }
   }
 </style>

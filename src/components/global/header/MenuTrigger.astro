@@ -69,52 +69,126 @@
 
 
   function closeMenu() {
-
     menuPanel?.classList.add("hidden");
 
     menuTrigger?.setAttribute(
       "aria-expanded",
       "false"
     );
+  }
 
+
+  function openMenu() {
+    if (!menuPanel) return;
+
+    menuPanel.classList.remove("hidden");
+
+    menuTrigger?.setAttribute(
+      "aria-expanded",
+      "true"
+    );
   }
 
 
   function toggleMenu() {
-
     if (!menuPanel) return;
 
     const isOpen =
       !menuPanel.classList.contains("hidden");
 
-    menuPanel.classList.toggle(
-      "hidden"
-    );
-
-    menuTrigger?.setAttribute(
-      "aria-expanded",
-      String(!isOpen)
-    );
-
+    if (isOpen) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
   }
 
 
+  let closeTimeout: ReturnType<typeof setTimeout> | undefined;
+
+
+  function cancelClose() {
+    if (closeTimeout) {
+      clearTimeout(closeTimeout);
+    }
+  }
+
+
+  function delayedClose() {
+    cancelClose();
+
+    closeTimeout = setTimeout(() => {
+      closeMenu();
+    }, 120);
+  }
+
+
+  /*
+   * Desktop / tablet hover behavior
+   */
   menuTrigger?.addEventListener(
-    "click",
-    (event) => {
-
-      event.stopPropagation();
-
-      toggleMenu();
-
+    "mouseenter",
+    () => {
+      if (window.innerWidth > 600) {
+        cancelClose();
+        openMenu();
+      }
     }
   );
 
 
+  menuTrigger?.addEventListener(
+    "mouseleave",
+    () => {
+      if (window.innerWidth > 600) {
+        delayedClose();
+      }
+    }
+  );
+
+
+  menuPanel?.addEventListener(
+    "mouseenter",
+    () => {
+      if (window.innerWidth > 600) {
+        cancelClose();
+      }
+    }
+  );
+
+
+  menuPanel?.addEventListener(
+    "mouseleave",
+    () => {
+      if (window.innerWidth > 600) {
+        delayedClose();
+      }
+    }
+  );
+
+
+  /*
+   * Click behavior.
+   * Primarily used on phones.
+   */
+  menuTrigger?.addEventListener(
+    "click",
+    (event) => {
+      event.stopPropagation();
+
+      if (window.innerWidth <= 600) {
+        toggleMenu();
+      }
+    }
+  );
+
+
+  /*
+   * Close when clicking outside.
+   */
   document.addEventListener(
     "click",
     (event) => {
-
       if (
         !menuPanel ||
         menuPanel.classList.contains("hidden")
@@ -129,23 +203,21 @@
         !menuPanel.contains(target) &&
         !menuTrigger?.contains(target)
       ) {
-
         closeMenu();
-
       }
-
     }
   );
 
 
+  /*
+   * Escape closes the menu.
+   */
   document.addEventListener(
     "keydown",
     (event) => {
-
       if (event.key === "Escape") {
         closeMenu();
       }
-
     }
   );
 </script>

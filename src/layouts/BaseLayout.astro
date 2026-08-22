@@ -45,14 +45,6 @@ const pageTitle =
       href={new URL(Astro.url.pathname, Astro.site)}
     />
 
-    <!--
-      Theme initialization runs before paint
-      to avoid a flash of the wrong theme.
-
-      Stored preference takes priority.
-      Otherwise the user's system preference is used.
-    -->
-
     <script is:inline>
       (function () {
         var STORAGE_KEY = "clockerite-theme";
@@ -87,6 +79,10 @@ const pageTitle =
     </main>
 
     <Footer />
+
+    <script>
+      import "../components/global/sound/interaction-sounds.ts";
+    </script>
 
   </body>
 </html>

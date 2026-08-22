@@ -1,0 +1,107 @@
+<div class="badge-area" aria-label="Badges">
+  <div class="badges">
+    <div class="badge liquid-glass" aria-hidden="true"></div>
+    <div class="badge liquid-glass" aria-hidden="true"></div>
+    <div class="badge liquid-glass" aria-hidden="true"></div>
+  </div>
+
+  <div class="badge-secondary">
+    <!-- Placeholder for second line -->
+  </div>
+</div>
+
+<style>
+  .badge-area {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-left: 4px;
+  }
+
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+
+  /* =========================================================
+     BADGES
+     ========================================================= */
+
+  .badge {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.7rem;
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.9),
+        rgba(226, 232, 240, 0.7)
+      );
+
+    border: 1px solid rgba(148, 163, 184, 0.3);
+
+    box-shadow:
+      0 2px 6px rgba(15, 23, 42, 0.08),
+      inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  }
+
+
+  /* =========================================================
+     DARK MODE
+     ========================================================= */
+
+  :global([data-theme="dark"]) .badge {
+    background:
+      linear-gradient(
+        145deg,
+        rgba(55, 65, 81, 0.9),
+        rgba(31, 41, 55, 0.9)
+      );
+
+    border-color: rgba(139, 92, 246, 0.2);
+
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.2),
+      inset 0 1px 1px rgba(255, 255, 255, 0.06);
+  }
+
+
+  /* =========================================================
+     LIQUID UI
+     ========================================================= */
+
+  :global([data-liquid="true"]) .badge.liquid-glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+
+  /* =========================================================
+     SECOND LINE
+     ========================================================= */
+
+  .badge-secondary {
+    min-height: 1.1rem;
+    width: 14rem;
+  }
+
+
+  /* =========================================================
+     MOBILE
+     ========================================================= */
+
+  @media (max-width: 950px) {
+    .badge-area {
+      align-items: center;
+      margin-left: 0;
+    }
+
+    .badge-secondary {
+      width: 12rem;
+    }
+  }
+</style>

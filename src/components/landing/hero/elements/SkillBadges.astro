@@ -1,0 +1,251 @@
+---
+---
+
+<div class="skill-badges" aria-label="Skills">
+  <div class="skill-track">
+
+    <!-- SET 1 -->
+    <div class="skill-group">
+      <div class="skill-badge">Web Development</div>
+      <div class="skill-badge">UI / UX</div>
+      <div class="skill-badge">Architecture</div>
+      <div class="skill-badge">3D Design</div>
+      <div class="skill-badge">Creative Technology</div>
+    </div>
+
+    <!-- SET 2 -->
+    <div class="skill-group" aria-hidden="true">
+      <div class="skill-badge">Web Development</div>
+      <div class="skill-badge">UI / UX</div>
+      <div class="skill-badge">Architecture</div>
+      <div class="skill-badge">3D Design</div>
+      <div class="skill-badge">Creative Technology</div>
+    </div>
+
+    <!-- SET 3 -->
+    <div class="skill-group" aria-hidden="true">
+      <div class="skill-badge">Web Development</div>
+      <div class="skill-badge">UI / UX</div>
+      <div class="skill-badge">Architecture</div>
+      <div class="skill-badge">3D Design</div>
+      <div class="skill-badge">Creative Technology</div>
+    </div>
+
+    <!-- SET 4 -->
+    <div class="skill-group" aria-hidden="true">
+      <div class="skill-badge">Web Development</div>
+      <div class="skill-badge">UI / UX</div>
+      <div class="skill-badge">Architecture</div>
+      <div class="skill-badge">3D Design</div>
+      <div class="skill-badge">Creative Technology</div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  /* =========================================================
+     CONTAINER
+     ========================================================= */
+
+  .skill-badges {
+    position: relative;
+
+    width: 16.5rem;
+    max-width: 100%;
+
+    overflow: hidden;
+
+    -webkit-mask-image:
+      linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.3) 2%,
+        rgba(0, 0, 0, 0.75) 4%,
+        black 7%,
+        black 74%,
+        rgba(0, 0, 0, 0.9) 82%,
+        rgba(0, 0, 0, 0.65) 88%,
+        rgba(0, 0, 0, 0.3) 94%,
+        transparent 100%
+      );
+
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.3) 2%,
+        rgba(0, 0, 0, 0.75) 4%,
+        black 7%,
+        black 74%,
+        rgba(0, 0, 0, 0.9) 82%,
+        rgba(0, 0, 0, 0.65) 88%,
+        rgba(0, 0, 0, 0.3) 94%,
+        transparent 100%
+      );
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+
+  /* =========================================================
+     MOVING TRACK
+     ========================================================= */
+
+  .skill-track {
+    display: flex;
+    align-items: center;
+
+    width: max-content;
+
+    animation:
+      skill-scroll
+      24s
+      linear
+      infinite;
+  }
+
+
+  /* =========================================================
+     SKILL GROUP
+     ========================================================= */
+
+  .skill-group {
+    display: flex;
+    align-items: center;
+
+    flex: 0 0 auto;
+
+    gap: 0.45rem;
+
+    padding-right: 0.45rem;
+  }
+
+
+  /* =========================================================
+     SKILL BADGE
+     ========================================================= */
+
+  .skill-badge {
+    flex: 0 0 auto;
+
+    height: 1.35rem;
+
+    padding: 0 0.6rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 999px;
+
+    font-size: 0.61rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+
+    color: rgba(71, 85, 105, 0.8);
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.82),
+        rgba(226, 232, 240, 0.62)
+      );
+
+    border: 1px solid rgba(148, 163, 184, 0.22);
+
+    box-shadow:
+      0 1px 3px rgba(15, 23, 42, 0.05),
+      inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  }
+
+
+  /* =========================================================
+     DARK MODE
+     ========================================================= */
+
+  :global([data-theme="dark"]) .skill-badge {
+    color: rgba(226, 232, 240, 0.75);
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(55, 65, 81, 0.82),
+        rgba(31, 41, 55, 0.82)
+      );
+
+    border-color:
+      rgba(139, 92, 246, 0.14);
+
+    box-shadow:
+      0 1px 4px rgba(0, 0, 0, 0.16),
+      inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  }
+
+
+  /* =========================================================
+     MARQUEE
+     ========================================================= */
+
+  @keyframes skill-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-25%);
+    }
+  }
+
+
+  /* =========================================================
+     MOBILE
+     ========================================================= */
+
+  @media (max-width: 950px) {
+    .skill-badges {
+      width: 100%;
+      max-width: none;
+
+      -webkit-mask-image:
+        linear-gradient(
+          to right,
+          transparent 0%,
+          black 8%,
+          black 72%,
+          rgba(0, 0, 0, 0.75) 86%,
+          transparent 100%
+        );
+
+      mask-image:
+        linear-gradient(
+          to right,
+          transparent 0%,
+          black 8%,
+          black 72%,
+          rgba(0, 0, 0, 0.75) 86%,
+          transparent 100%
+        );
+    }
+
+    .skill-badge {
+      height: 1.35rem;
+
+      padding: 0 0.6rem;
+
+      font-size: 0.61rem;
+    }
+  }
+
+
+  /* =========================================================
+     REDUCED MOTION
+     ========================================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+    .skill-track {
+      animation: none;
+    }
+  }
+</style>
