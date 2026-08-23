@@ -1,0 +1,55 @@
+---
+import VouchesLayout from "./layout/VouchesLayout.astro";
+
+const vouches = [
+  {
+    name: "Example User",
+    username: "@example",
+    timestamp: "Today at 2:41 PM",
+    message:
+      "Clockerite is genuinely one of the best developers I've worked with. Always creative, reliable, and willing to go the extra mile.",
+  },
+  {
+    name: "Another User",
+    username: "@anotheruser",
+    timestamp: "Yesterday at 8:17 PM",
+    message:
+      "Really impressed with the work you've been putting out. The projects always feel polished and thoughtfully made.",
+  },
+  {
+    name: "Community Member",
+    username: "@community",
+    timestamp: "August 18 at 6:32 PM",
+    message:
+      "I've followed Clockerite for a while now and it's been awesome watching everything develop.",
+  },
+  {
+    name: "Developer",
+    username: "@developer",
+    timestamp: "August 15 at 4:12 PM",
+    message:
+      "Always enjoyed seeing the projects come together. There's a lot of thought behind the work.",
+  },
+  {
+    name: "Friend",
+    username: "@friend",
+    timestamp: "August 12 at 9:03 PM",
+    message:
+      "Great person to work with and always willing to help when something needs figuring out.",
+  },
+  {
+    name: "Community Member",
+    username: "@member",
+    timestamp: "August 8 at 7:26 PM",
+    message:
+      "The attention to detail is what really stands out. Everything feels intentional.",
+  },
+];
+---
+
+<section
+  class="border-y border-border bg-[#f7f8fc] py-14"
+  aria-labelledby="vouches-title"
+>
+  <VouchesLayout vouches={vouches} />
+</section>

@@ -50,6 +50,16 @@ const wheelLinks = [
   .social-carousel {
     position: relative;
 
+    /*
+     * Keep the entire carousel below the
+     * header/menu stacking layer.
+     *
+     * The individual social items can still
+     * use their own z-index values relative
+     * to each other.
+     */
+    z-index: 1;
+
     width: 204px;
     height: 64px;
 
@@ -313,6 +323,9 @@ const wheelLinks = [
 
           /*
            * Front icons sit above rear icons.
+           *
+           * This z-index is intentionally preserved.
+           * It controls ordering INSIDE the carousel.
            */
           const zIndex =
             Math.round(
@@ -359,10 +372,6 @@ const wheelLinks = [
              * -------------------------------------------------
              * HOVER DEPTH EFFECT
              * -------------------------------------------------
-             *
-             * JavaScript controls the normal scale,
-             * so the hover effect has to be included
-             * here rather than relying on CSS transform.
              */
 
             const isHovered =
@@ -651,10 +660,6 @@ const wheelLinks = [
      * ---------------------------------------------------------
      * HOVER EVENTS
      * ---------------------------------------------------------
-     *
-     * The wheel renderer owns the transform,
-     * so explicitly re-render when hover state
-     * changes.
      */
 
     items.forEach(
@@ -846,6 +851,7 @@ const wheelLinks = [
     /*
      * Prevent native dragging.
      */
+
     carousel.addEventListener(
       "dragstart",
       (event) => {

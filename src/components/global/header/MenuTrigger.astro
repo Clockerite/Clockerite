@@ -1,6 +1,6 @@
 <button
   type="button"
-  class="menu-trigger"
+  class="menu-trigger liquid-glass"
   aria-label="Open menu"
   aria-expanded="false"
   aria-controls="site-menu"
@@ -50,9 +50,23 @@
       background-color 180ms ease;
   }
 
+
   .menu-trigger:hover {
     color: var(--color-text-primary);
+
     transform: scale(1.05);
+  }
+
+
+  /*
+   * Clicking with a mouse should not leave a persistent
+   * focus appearance on the button.
+   *
+   * Keyboard focus remains visible through :focus-visible.
+   */
+
+  .menu-trigger:focus:not(:focus-visible) {
+    outline: none;
   }
 </style>
 
@@ -68,156 +82,198 @@
     );
 
 
-  function closeMenu() {
-    menuPanel?.classList.add("hidden");
+  if (menuTrigger && menuPanel) {
 
-    menuTrigger?.setAttribute(
-      "aria-expanded",
-      "false"
-    );
-  }
+    /*
+     * Detect actual mouse / trackpad capability.
+     */
 
-
-  function openMenu() {
-    if (!menuPanel) return;
-
-    menuPanel.classList.remove("hidden");
-
-    menuTrigger?.setAttribute(
-      "aria-expanded",
-      "true"
-    );
-  }
+    const hoverDevice =
+      window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+      );
 
 
-  function toggleMenu() {
-    if (!menuPanel) return;
+    let closeTimeout:
+      ReturnType<typeof setTimeout> | undefined;
 
-    const isOpen =
-      !menuPanel.classList.contains("hidden");
 
-    if (isOpen) {
-      closeMenu();
-    } else {
-      openMenu();
+    function cancelClose() {
+      if (closeTimeout) {
+        clearTimeout(closeTimeout);
+        closeTimeout = undefined;
+      }
     }
-  }
 
 
-  let closeTimeout: ReturnType<typeof setTimeout> | undefined;
+    function openMenu() {
+      cancelClose();
 
+      menuPanel.classList.remove("hidden");
 
-  function cancelClose() {
-    if (closeTimeout) {
-      clearTimeout(closeTimeout);
+      menuTrigger.setAttribute(
+        "aria-expanded",
+        "true"
+      );
     }
-  }
 
 
-  function delayedClose() {
-    cancelClose();
+    function closeMenu() {
+      cancelClose();
 
-    closeTimeout = setTimeout(() => {
-      closeMenu();
-    }, 120);
-  }
+      menuPanel.classList.add("hidden");
+
+      menuTrigger.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+    }
 
 
-  /*
-   * Desktop / tablet hover behavior
-   */
-  menuTrigger?.addEventListener(
-    "mouseenter",
-    () => {
-      if (window.innerWidth > 600) {
-        cancelClose();
+    function toggleMenu() {
+      const isOpen =
+        !menuPanel.classList.contains("hidden");
+
+      if (isOpen) {
+        closeMenu();
+      } else {
         openMenu();
       }
     }
-  );
 
 
-  menuTrigger?.addEventListener(
-    "mouseleave",
-    () => {
-      if (window.innerWidth > 600) {
+    function delayedClose() {
+      cancelClose();
+
+      closeTimeout =
+        setTimeout(() => {
+          closeMenu();
+        }, 120);
+    }
+
+
+    /*
+     * =========================================================
+     * HOVER
+     * =========================================================
+     */
+
+    menuTrigger.addEventListener(
+      "mouseenter",
+      () => {
+        if (!hoverDevice.matches) return;
+
+        openMenu();
+      }
+    );
+
+
+    menuTrigger.addEventListener(
+      "mouseleave",
+      () => {
+        if (!hoverDevice.matches) return;
+
         delayedClose();
       }
-    }
-  );
+    );
 
 
-  menuPanel?.addEventListener(
-    "mouseenter",
-    () => {
-      if (window.innerWidth > 600) {
+    menuPanel.addEventListener(
+      "mouseenter",
+      () => {
+        if (!hoverDevice.matches) return;
+
         cancelClose();
       }
-    }
-  );
+    );
 
 
-  menuPanel?.addEventListener(
-    "mouseleave",
-    () => {
-      if (window.innerWidth > 600) {
+    menuPanel.addEventListener(
+      "mouseleave",
+      () => {
+        if (!hoverDevice.matches) return;
+
         delayedClose();
       }
-    }
-  );
+    );
 
 
-  /*
-   * Click behavior.
-   * Primarily used on phones.
-   */
-  menuTrigger?.addEventListener(
-    "click",
-    (event) => {
-      event.stopPropagation();
+    /*
+     * =========================================================
+     * CLICK / TAP
+     * =========================================================
+     */
 
-      if (window.innerWidth <= 600) {
+    menuTrigger.addEventListener(
+      "click",
+      (event) => {
+
+        event.stopPropagation();
+
         toggleMenu();
+
+        /*
+         * Prevent mouse click from leaving the button in
+         * its focused visual state.
+         *
+         * This does NOT interfere with keyboard focus.
+         */
+
+        if (!menuTrigger.matches(":focus-visible")) {
+          menuTrigger.blur();
+        }
       }
-    }
-  );
+    );
 
 
-  /*
-   * Close when clicking outside.
-   */
-  document.addEventListener(
-    "click",
-    (event) => {
-      if (
-        !menuPanel ||
-        menuPanel.classList.contains("hidden")
-      ) {
-        return;
+    /*
+     * =========================================================
+     * OUTSIDE CLICK / TAP
+     * =========================================================
+     */
+
+    document.addEventListener(
+      "click",
+      (event) => {
+
+        if (
+          menuPanel.classList.contains("hidden")
+        ) {
+          return;
+        }
+
+        const target =
+          event.target as Node;
+
+        if (
+          !menuPanel.contains(target) &&
+          !menuTrigger.contains(target)
+        ) {
+          closeMenu();
+        }
+
       }
+    );
 
-      const target =
-        event.target as Node;
 
-      if (
-        !menuPanel.contains(target) &&
-        !menuTrigger?.contains(target)
-      ) {
-        closeMenu();
+    /*
+     * =========================================================
+     * ESCAPE
+     * =========================================================
+     */
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+
+        if (event.key === "Escape") {
+          closeMenu();
+
+          menuTrigger.blur();
+        }
+
       }
-    }
-  );
+    );
 
-
-  /*
-   * Escape closes the menu.
-   */
-  document.addEventListener(
-    "keydown",
-    (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    }
-  );
+  }
 </script>
