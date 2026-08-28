@@ -10,6 +10,7 @@
 :root {
   --site-gutter: clamp(1rem, 4vw, 4rem);
   --site-max-width: 1400px;
+  --interactive-ring-width: 3px;
 }
 
 
@@ -113,8 +114,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: var(--interactive-ring-width) solid var(--color-accent);
+    outline-offset: 3px;
     border-radius: 4px;
   }
 }
@@ -153,6 +154,10 @@
   }
 
   .page-title-gradient {
+    display: inline-block;
+    overflow: visible;
+    padding: 0.06em 0.04em 0.13em 0;
+    margin-bottom: -0.13em;
     color: transparent;
     background: linear-gradient(
       105deg,

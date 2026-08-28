@@ -1,0 +1,40 @@
+---
+import type { ShopProduct } from "../../data/shop";
+import ProductArtwork from "./ProductArtwork.astro";
+interface Props { product: ShopProduct; }
+const { product } = Astro.props;
+---
+<section class="product-gallery" aria-label={`${product.name} previews`} data-product-gallery>
+  <div class="gallery-stage">
+    {product.media.map((media, index) => <div class:list={["gallery-image", { active: index === 0 }]} data-gallery-image={index} aria-hidden={index === 0 ? "false" : "true"}><ProductArtwork media={media} title={product.name} /></div>)}
+  </div>
+  <div class="gallery-thumbnails" aria-label="Choose a product preview">
+    {product.media.map((media, index) => <button type="button" data-gallery-thumb={index} aria-label={`Show ${media.label}`} aria-pressed={index === 0 ? "true" : "false"}><ProductArtwork media={media} title={product.name} compact /><span>{media.label}</span></button>)}
+  </div>
+  <p class="video-note">The gallery is structured to support video previews later.</p>
+</section>
+<style>
+  .gallery-stage { position: relative; min-height: clamp(22rem, 48vw, 37rem); overflow: hidden; border: 1px solid var(--color-border); border-radius: 1.2rem; background: var(--color-surface); box-shadow: var(--shadow-card); }
+  .gallery-image { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity 220ms ease, visibility 0s linear 220ms; }
+  .gallery-image.active { visibility: visible; opacity: 1; transition-delay: 0s; }
+  .gallery-image :global(.product-art) { min-height: 100%; }
+  .gallery-thumbnails { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin-top: .65rem; }
+  .gallery-thumbnails button { min-width: 0; overflow: hidden; border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-surface-raised); text-align: left; }
+  .gallery-thumbnails button[aria-pressed="true"] { border-color: var(--color-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 12%, transparent); }
+  .gallery-thumbnails :global(.product-art) { min-height: 5.5rem; }
+  .gallery-thumbnails :global(.art-label), .gallery-thumbnails :global(.product-art > strong) { display: none; }
+  .gallery-thumbnails button > span { display: block; overflow: hidden; padding: .5rem; color: var(--color-text-muted); font-size: .62rem; text-overflow: ellipsis; white-space: nowrap; }
+  .video-note { margin-top: .65rem; color: var(--color-text-muted); font-size: .65rem; }
+  @media (max-width: 520px) { .gallery-stage { min-height: 22rem; } .gallery-thumbnails { display: flex; overflow-x: auto; scrollbar-width: none; } .gallery-thumbnails::-webkit-scrollbar { display: none; } .gallery-thumbnails button { flex: 0 0 7.5rem; } }
+  @media (prefers-reduced-motion: reduce) { .gallery-image { transition: none; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-product-gallery]").forEach((gallery) => {
+    const images = Array.from(gallery.querySelectorAll<HTMLElement>("[data-gallery-image]"));
+    const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]"));
+    thumbs.forEach((thumb, index) => thumb.addEventListener("click", () => {
+      images.forEach((image, imageIndex) => { const active = imageIndex === index; image.classList.toggle("active", active); image.setAttribute("aria-hidden", String(!active)); });
+      thumbs.forEach((item, itemIndex) => item.setAttribute("aria-pressed", String(itemIndex === index)));
+    }));
+  });
+</script>

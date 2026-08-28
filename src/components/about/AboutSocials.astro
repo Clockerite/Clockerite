@@ -1,0 +1,37 @@
+---
+import { socialProfiles } from "../../data/social";
+import SocialIcon from "../shared/SocialIcon.astro";
+---
+
+<aside class="about-socials" aria-labelledby="about-socials-title">
+  <h2 id="about-socials-title">Links</h2>
+  <div class="social-list">
+    {socialProfiles.map((social) => social.href ? (
+      <a href={social.href} target="_blank" rel="noopener noreferrer">
+        <span class="social-brand"><i aria-hidden="true"><SocialIcon name={social.icon} /></i>{social.label}</span>
+        <svg class="external-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" /></svg>
+      </a>
+    ) : (
+      <div class="social-pending" aria-label={`${social.label} link coming later`}>
+        <span class="social-brand"><i aria-hidden="true"><SocialIcon name={social.icon} /></i>{social.label}</span>
+        <small>Later</small>
+      </div>
+    ))}
+  </div>
+</aside>
+
+<style>
+  .about-socials { position: sticky; top: 6.5rem; min-width: 0; }
+  h2 { color: var(--color-text-muted); font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .social-list { display: grid; gap: .35rem; margin-top: .75rem; }
+  .social-list > * { min-height: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem .7rem; border: 1px solid transparent; border-radius: .75rem; color: var(--color-text-secondary); font-size: .8rem; text-decoration: none; transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease; }
+  .social-list a:hover { border-color: color-mix(in srgb, var(--color-accent) 34%, var(--color-border)); background: var(--color-surface); color: var(--color-text-primary); }
+  .social-brand { display: inline-flex; align-items: center; gap: .65rem; }
+  .social-brand i { width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--color-surface); color: var(--color-accent); }
+  .external-icon { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms ease; }
+  a:hover .external-icon { transform: translate(.12rem, -.12rem); }
+  .social-pending { opacity: .48; }
+  .social-pending small { color: var(--color-text-muted); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; }
+  @media (max-width: 820px) { .about-socials { position: static; } .social-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .social-list { grid-template-columns: 1fr; } }
+</style>

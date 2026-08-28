@@ -1,0 +1,61 @@
+---
+import type { ShopProduct } from "../../data/shop";
+interface Props { books: ShopProduct[]; }
+const { books } = Astro.props;
+---
+<section class="book-shelf" aria-labelledby="featured-books-title" aria-roledescription="carousel" tabindex="0" data-book-carousel>
+  <header class="shelf-header">
+    <h2 id="featured-books-title">Tutorial books</h2>
+  </header>
+
+  <div class="shelf-stage" aria-live="off">
+    <div class="shelf-light" aria-hidden="true"></div>
+    {books.map((book, index) => (
+      <a class:list={["shelf-book", { active: index === 0 }]} href={`/shop/checkout/${book.slug}/`} data-book={index} style={`--book-accent:${book.media[0].accent}`} aria-label={`Purchase ${book.name}`} tabindex={index === 0 ? undefined : -1}>
+        <span class="book-volume">
+          <span class="book-cover">
+            <small>{book.book?.series ?? "Clockerite"}</small>
+            <strong>{book.name}</strong>
+            <i aria-hidden="true"></i>
+            <em>{book.book?.topic}</em>
+          </span>
+          <span class="book-pages" aria-hidden="true"></span>
+          <span class="book-spine" aria-hidden="true">{book.name}</span>
+        </span>
+      </a>
+    ))}
+    <div class="shelf-line" aria-hidden="true"></div>
+  </div>
+
+</section>
+
+<style>
+  .book-shelf{position:relative;overflow:hidden;margin-inline:calc(-1 * min(2vw,1.25rem));padding-inline:min(2vw,1.25rem)}
+  .shelf-header{min-height:4.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem .25rem}
+  .shelf-header h2{color:var(--color-text-primary);font-size:1rem;font-weight:630}
+  .shelf-stage{position:relative;height:clamp(18rem,31vw,24rem);display:grid;place-items:center;perspective:950px;isolation:isolate;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--color-accent) 8%,transparent),transparent 39%)}
+  .shelf-light{position:absolute;width:46%;height:70%;top:6%;border-radius:50%;background:color-mix(in srgb,var(--color-accent) 7%,transparent);filter:blur(2rem)}
+  .shelf-book{--book-x:0%;--book-z:-10rem;--book-rotate:0deg;position:absolute;left:50%;top:50%;width:clamp(7.25rem,13vw,10rem);aspect-ratio:.68;z-index:1;transform:translate(-50%,-50%) translateX(var(--book-x)) translateZ(var(--book-z)) rotateY(var(--book-rotate));opacity:.42;filter:saturate(.65);text-decoration:none;transition:transform 560ms cubic-bezier(.2,.8,.2,1),opacity 360ms ease,filter 360ms ease;transform-style:preserve-3d;pointer-events:none}
+  .shelf-book.position-prev{--book-x:-155%;--book-z:-5rem;--book-rotate:38deg;z-index:2;opacity:.66;filter:saturate(.82);pointer-events:auto}.shelf-book.position-next{--book-x:155%;--book-z:-5rem;--book-rotate:22deg;z-index:2;opacity:.66;filter:saturate(.82);pointer-events:auto}.shelf-book.active{--book-x:0%;--book-z:2rem;--book-rotate:28deg;z-index:4;opacity:1;filter:none;pointer-events:auto}.shelf-book:hover,.shelf-book:focus-visible{--book-z:5rem;--book-rotate:0deg;opacity:1;filter:none;z-index:6;outline:none}
+  .book-volume{position:absolute;inset:0;display:block;transform-style:preserve-3d;filter:drop-shadow(1.2rem 1.5rem 1.3rem rgba(0,0,0,.27));transition:transform 220ms ease,filter 220ms ease}.shelf-book:hover .book-volume,.shelf-book:focus-visible .book-volume{transform:translateY(-.55rem) scale(1.035);filter:drop-shadow(1.4rem 1.8rem 1.5rem rgba(0,0,0,.32))}.shelf-book:focus-visible .book-cover{box-shadow:0 0 0 3px color-mix(in srgb,var(--color-accent) 55%,transparent),inset .55rem 0 .9rem rgba(0,0,0,.18)}
+  .book-cover{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;padding:12% 10% 12% 13%;overflow:hidden;border-left:.48rem solid color-mix(in srgb,var(--book-accent) 38%,#111 62%);border-radius:.18rem .55rem .55rem .18rem;background:linear-gradient(145deg,color-mix(in srgb,var(--book-accent) 86%,#fff 5%),color-mix(in srgb,var(--book-accent) 48%,#111 52%));color:#fff;box-shadow:inset .7rem 0 1rem rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.16);backface-visibility:hidden;transform:translateZ(1.15rem)}
+  .book-cover::before{content:"";position:absolute;width:9rem;aspect-ratio:1;right:-4.5rem;top:-4rem;border:1px solid rgba(255,255,255,.28);border-radius:50%}.book-cover small{font-size:clamp(.38rem,.75vw,.55rem);font-style:normal;font-weight:750;letter-spacing:.16em;text-transform:uppercase;opacity:.78}.book-cover strong{max-width:9ch;margin-top:auto;font-size:clamp(.9rem,1.7vw,1.35rem);font-weight:720;letter-spacing:-.05em;line-height:.92;text-wrap:balance}.book-cover i{width:28%;height:.24rem;margin-block:.65rem .45rem;background:#fff;opacity:.8}.book-cover em{font-size:clamp(.38rem,.7vw,.52rem);font-style:normal;letter-spacing:.1em;text-transform:uppercase;opacity:.72}
+  .book-spine{position:absolute;z-index:4;left:0;top:0;width:2.35rem;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--book-accent) 22%,#080808 78%),color-mix(in srgb,var(--book-accent) 76%,#111 24%));color:rgba(255,255,255,.76);font-size:.42rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;writing-mode:vertical-rl;transform-origin:left center;transform:rotateY(-90deg) translateZ(1.15rem);box-shadow:inset -.25rem 0 .45rem rgba(0,0,0,.28)}
+  .book-pages{position:absolute;z-index:1;inset:.28rem .1rem .28rem .55rem;border-radius:.1rem .4rem .4rem .1rem;background:repeating-linear-gradient(0deg,#eee9df 0 2px,#cfc7b9 2px 3px);box-shadow:.35rem .25rem .35rem rgba(0,0,0,.2);transform:translateZ(-1.05rem)}
+  .shelf-line{display:none}
+  @media(max-width:620px){.shelf-stage{height:20rem}.shelf-book{width:7.7rem}.shelf-book.position-prev{--book-x:-98%;--book-z:-8rem}.shelf-book.position-next{--book-x:98%;--book-z:-8rem}}
+  @media(max-width:430px){.shelf-header{align-items:flex-start;padding-inline:.85rem}.shelf-book{width:7rem}.shelf-book.position-prev{--book-x:-82%}.shelf-book.position-next{--book-x:82%}}
+  @media(prefers-reduced-motion:reduce){.shelf-book,.book-volume{transition:none}}
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-book-carousel]").forEach((carousel)=>{
+    const books=Array.from(carousel.querySelectorAll<HTMLAnchorElement>("[data-book]"));let active=0;let wheelLocked=false;let pointerDown=false;let dragging=false;let startX=0;
+    const render=(nextIndex:number)=>{active=(nextIndex+books.length)%books.length;books.forEach((book,index)=>{const offset=(index-active+books.length)%books.length;book.classList.toggle("active",offset===0);book.classList.toggle("position-next",offset===1);book.classList.toggle("position-prev",offset===books.length-1);book.tabIndex=offset<=1||offset===books.length-1?0:-1})};
+    carousel.addEventListener("wheel",(event)=>{if(Math.abs(event.deltaY)+Math.abs(event.deltaX)<4)return;event.preventDefault();if(wheelLocked)return;const delta=Math.abs(event.deltaX)>Math.abs(event.deltaY)?event.deltaX:event.deltaY;wheelLocked=true;render(active+(delta>0?1:-1));window.setTimeout(()=>wheelLocked=false,260)},{passive:false});
+    carousel.addEventListener("pointerdown",(event)=>{pointerDown=true;dragging=false;startX=event.clientX});
+    carousel.addEventListener("pointermove",(event)=>{if(!pointerDown||dragging||Math.abs(event.clientX-startX)<10)return;dragging=true;carousel.setPointerCapture(event.pointerId);render(active+(event.clientX<startX?1:-1))});
+    const release=(event:PointerEvent)=>{pointerDown=false;if(dragging){dragging=false;try{carousel.releasePointerCapture(event.pointerId)}catch{}}};carousel.addEventListener("pointerup",release);carousel.addEventListener("pointercancel",release);
+    carousel.addEventListener("keydown",(event)=>{if(event.key==="ArrowRight"){event.preventDefault();render(active+1)}if(event.key==="ArrowLeft"){event.preventDefault();render(active-1)}});render(0);
+  });
+</script>

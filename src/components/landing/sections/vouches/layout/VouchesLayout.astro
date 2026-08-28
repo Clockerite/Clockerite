@@ -1,0 +1,88 @@
+---
+import VouchCard from "../elements/VouchCard.astro";
+
+interface Vouch {
+  name: string;
+  username: string;
+  timestamp: string;
+  message: string;
+}
+
+interface Props {
+  vouches: Vouch[];
+}
+
+const { vouches } = Astro.props;
+---
+
+<div class="mx-auto max-w-6xl px-6">
+
+  <h2
+    id="vouches-title"
+    class="text-xl font-semibold tracking-tight text-accent"
+  >
+    Vouches
+  </h2>
+
+  <div class="mt-7">
+
+    <div
+      id="vouches-track"
+      class="grid gap-4 md:grid-cols-2"
+    >
+      {
+        vouches.map((vouch, index) => (
+          <div
+            data-vouch={index}
+            class="hidden"
+          >
+            <VouchCard vouch={vouch} />
+          </div>
+        ))
+      }
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-vouch]")
+  );
+
+  if (cards.length > 1) {
+    let current = 0;
+
+    function updateVouches() {
+      const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+
+      cards.forEach((card) => {
+        card.classList.add("hidden");
+      });
+
+      if (isDesktop) {
+        cards[current]?.classList.remove("hidden");
+        cards[current + 1]?.classList.remove("hidden");
+      } else {
+        cards[current]?.classList.remove("hidden");
+      }
+    }
+
+    updateVouches();
+
+    window.setInterval(() => {
+      const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+
+      current += isDesktop ? 2 : 1;
+
+      if (current >= cards.length) {
+        current = 0;
+      }
+
+      updateVouches();
+    }, 7000);
+
+    window.addEventListener("resize", updateVouches);
+  }
+</script>

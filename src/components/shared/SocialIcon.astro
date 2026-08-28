@@ -1,0 +1,23 @@
+---
+import type { SocialIconName } from "../../data/social";
+
+interface Props { name: SocialIconName; }
+const { name } = Astro.props;
+---
+
+<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+  {name === "instagram" && <><rect x="4" y="4" width="16" height="16" rx="5" /><circle cx="12" cy="12" r="3.5" /><circle class="fill-dot" cx="17.4" cy="6.8" r="1" /></>}
+  {name === "x" && <path d="M5 4.5 18.8 19.5M18.4 4.5 5.2 19.5" />}
+  {name === "github" && <path class="fill-shape" d="M12 2.8a9.4 9.4 0 0 0-3 18.3c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 2.9.9.1-.7.4-1.1.7-1.4-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.7.9.7 1.8v2.6c0 .4.2.6.7.5A9.4 9.4 0 0 0 12 2.8Z" />}
+  {name === "twitch" && <path d="M5 4h15v10.5l-4.2 4.2h-3.2l-2.2 2.1v-2.1H7V16H5V4Zm3 2v9.5h3.5v1.6l1.7-1.6h2.2l2.6-2.6V6H8Zm3 2.2v4.3m4-4.3v4.3" />}
+  {name === "youtube" && <><path d="M20.2 7.1c-.2-.9-.9-1.6-1.8-1.8C16.8 5 12 5 12 5s-4.8 0-6.4.3c-.9.2-1.6.9-1.8 1.8C3.5 8.7 3.5 12 3.5 12s0 3.3.3 4.9c.2.9.9 1.6 1.8 1.8 1.6.3 6.4.3 6.4.3s4.8 0 6.4-.3c.9-.2 1.6-.9 1.8-1.8.3-1.6.3-4.9.3-4.9s0-3.3-.3-4.9Z" /><path class="fill-shape" d="m10 9 5 3-5 3V9Z" /></>}
+  {name === "discord" && <><path d="M7.1 6.2a13 13 0 0 1 9.8 0c1.4 2 2.2 4.3 2.4 6.8a12 12 0 0 1-3.6 2.3l-.9-1.2c.6-.2 1.2-.5 1.7-.9-2.9 1.4-6.1 1.4-9 0 .5.4 1.1.7 1.7.9l-.9 1.2A12 12 0 0 1 4.7 13c.2-2.5 1-4.8 2.4-6.8Z" /><circle class="fill-dot" cx="9" cy="11.2" r="1.2" /><circle class="fill-dot" cx="15" cy="11.2" r="1.2" /></>}
+  {name === "roblox" && <path class="fill-shape evenodd" d="m7.1 2.5 14.4 4.6-4.6 14.4L2.5 16.9 7.1 2.5Zm2.2 6.8-1.4 4.4 4.4 1.4 1.4-4.4-4.4-1.4Z" />}
+</svg>
+
+<style>
+  .social-icon { width: 1.08rem; height: 1.08rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .fill-shape { fill: currentColor; stroke: none; }
+  .fill-dot { fill: currentColor; stroke: none; }
+  .evenodd { fill-rule: evenodd; clip-rule: evenodd; }
+</style>

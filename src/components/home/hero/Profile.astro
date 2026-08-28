@@ -1,9 +1,12 @@
+---
+import ThemeProfileImage from "../../shared/ThemeProfileImage.astro";
+---
 <div class="profile">
   <div
-    class="profile-circle flex items-center justify-center rounded-full p-1.5 shadow-[var(--shadow-raised)]"
+    class="profile-circle flex items-center justify-center overflow-hidden rounded-full shadow-[var(--shadow-raised)]"
     style="background: linear-gradient(135deg, var(--color-accent), var(--color-accent-secondary));"
   >
-    <div class="h-full w-full rounded-full bg-surface"></div>
+    <ThemeProfileImage class="profile-photo" priority />
   </div>
 </div>
 
@@ -15,10 +18,15 @@
   .profile-circle {
     width: 170px;
     height: 170px;
+    padding: .42rem;
 
     transition:
       width 300ms ease,
       height 300ms ease;
+  }
+
+  .profile-circle :global(.profile-photo) {
+    border: 0;
   }
 
 :global([data-theme="dark"]) .profile-circle {

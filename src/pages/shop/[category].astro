@@ -1,0 +1,17 @@
+---
+import FeaturedBooks from "../../components/shop/FeaturedBooks.astro";
+import ProductBrowser from "../../components/shop/ProductBrowser.astro";
+import ShopBreadcrumbs from "../../components/shop/ShopBreadcrumbs.astro";
+import { getProductsForCategory, shopCategories } from "../../data/shop";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+export function getStaticPaths(){return shopCategories.map((category)=>({params:{category:category.slug},props:{category}}));}
+const {category}=Astro.props;const products=getProductsForCategory(category.slug);const books=products.filter((product)=>product.type==="Book"&&product.featured);
+---
+<BaseLayout title={category.name} description={category.description}><main class="category-page" style={`--category-accent:${category.accent}`} aria-labelledby="category-title"><div class="category-container">
+  <ShopBreadcrumbs items={[{label:"Shop",href:"/shop/"},{label:category.name}]}/>
+  <header class="category-header"><div><p>{String(products.length).padStart(2,"0")} items</p><h1 id="category-title" class="page-title-gradient">{category.shortName}</h1></div><p>{category.description}</p></header>
+  {books.length>0&&<FeaturedBooks books={books}/>}<ProductBrowser products={products} showTypeFilter={category.slug==="assets"}/>
+</div></main></BaseLayout>
+<style>
+ .category-page{min-height:70vh;padding-block:clamp(2.5rem,6vw,5rem);overflow-x:clip}.category-container{width:min(100%,var(--site-max-width));margin-inline:auto;padding-inline:var(--site-gutter);box-sizing:border-box}.category-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,30rem);align-items:end;gap:2rem;margin-block:1.5rem 1rem;padding-bottom:1.4rem;border-bottom:1px solid var(--color-border)}.category-header>div>p{margin-bottom:.55rem;color:var(--category-accent);font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(2.6rem,6vw,4.5rem);font-weight:670;letter-spacing:-.06em;line-height:.95}.category-header>p{color:var(--color-text-secondary);font-size:.86rem;line-height:1.65}@media(max-width:700px){.category-header{grid-template-columns:1fr;gap:.8rem}}
+</style>

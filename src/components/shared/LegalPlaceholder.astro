@@ -1,0 +1,26 @@
+---
+interface Props { title: string; subject: string; }
+const { title, subject } = Astro.props;
+---
+
+<main class="legal-page" aria-labelledby="legal-title">
+  <div class="legal-panel">
+    <p>Clockerite policy</p>
+    <h1 id="legal-title" class="page-title-gradient">{title}</h1>
+    <div class="legal-rule"></div>
+    <p class="legal-copy">
+      The complete {subject} is being prepared. No additional policy terms are being represented by this temporary page.
+    </p>
+    <a href="/">Return home <span aria-hidden="true">→</span></a>
+  </div>
+</main>
+
+<style>
+  .legal-page { min-height: 65vh; display: grid; place-items: center; padding: clamp(3rem, 8vw, 7rem) var(--site-gutter); }
+  .legal-panel { width: min(100%, 42rem); padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid var(--color-border); border-radius: 1.25rem; background: var(--color-surface-raised); box-shadow: var(--shadow-card); }
+  .legal-panel > p:first-child { color: var(--color-accent); font-size: .68rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+  h1 { margin-top: .5rem; font-size: clamp(2.25rem, 7vw, 4rem); font-weight: 660; letter-spacing: -.055em; line-height: .95; }
+  .legal-rule { height: 1px; margin-block: 1.5rem; background: var(--color-border); }
+  .legal-copy { max-width: 58ch; color: var(--color-text-secondary); line-height: 1.7; }
+  a { min-height: 2.75rem; display: inline-flex; align-items: center; gap: .45rem; margin-top: 1.5rem; color: var(--color-accent); font-size: .85rem; font-weight: 600; text-decoration: none; }
+</style>

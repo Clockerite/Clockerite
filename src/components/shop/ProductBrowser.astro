@@ -1,0 +1,95 @@
+---
+import type { ShopProduct } from "../../data/shop";
+import ProductCard from "./ProductCard.astro";
+interface Props { products: ShopProduct[]; showTypeFilter?: boolean; }
+const { products, showTypeFilter = true } = Astro.props;
+const types = [...new Set(products.map((product) => product.type))];
+---
+
+<section class="product-browser" aria-labelledby="product-browser-title" data-product-browser>
+  <header class="browser-heading">
+    <div><p>Browse the shelf</p><h2 id="product-browser-title">Products</h2></div>
+    <p class="result-count" data-product-count aria-live="polite">{products.length} products</p>
+  </header>
+
+  <div class="browser-controls">
+    <label class="shop-search liquid-glass">
+      <span class="sr-only">Search products</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+      <input type="search" placeholder="Search products..." data-product-search />
+    </label>
+    {showTypeFilter && types.length > 1 && <label><span>Type</span><select data-product-type><option value="all">All types</option>{types.map((type) => <option value={type}>{type}</option>)}</select></label>}
+    <label><span>Price</span><select data-product-price><option value="all">Free & paid</option><option value="free">Free</option><option value="paid">Paid</option></select></label>
+    <label><span>Sort</span><select data-product-sort><option value="featured">Featured</option><option value="newest">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+  </div>
+
+  <div class="product-grid" data-product-grid>
+    {products.map((product) => <ProductCard product={product} />)}
+  </div>
+  <div class="empty-products" data-empty-products hidden><h3>No products found</h3><p>Try a broader search or clear one of the filters.</p></div>
+  <p class="loading-note">The current catalog is local demo data. This grid is ready for paginated or database-backed loading later.</p>
+</section>
+
+<style>
+  .product-browser { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+  .browser-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding-bottom: 1.15rem; border-bottom: 1px solid var(--color-border); }
+  .browser-heading > div > p { color: var(--color-accent); font-size: .64rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .browser-heading h2 { margin-top: .25rem; color: var(--color-text-primary); font-size: clamp(1.7rem, 4vw, 2.35rem); font-weight: 640; letter-spacing: -.04em; }
+  .result-count { color: var(--color-text-muted); font-size: .72rem; }
+  .browser-controls { display: grid; grid-template-columns: minmax(14rem, 1fr) repeat(3, minmax(8rem, auto)); align-items: end; gap: .65rem; margin-top: 1rem; }
+  .browser-controls > label:not(.shop-search) { min-width: 0; display: grid; gap: .3rem; }
+  .browser-controls label > span:not(.sr-only) { padding-left: .35rem; color: var(--color-text-muted); font-size: .6rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+  select { width: 100%; min-height: 2.75rem; padding: .55rem 2rem .55rem .75rem; border: 1px solid var(--color-border); border-radius: .8rem; background: var(--color-surface-raised); color: var(--color-text-secondary); font-size: .72rem; }
+  .shop-search { min-width: 0; min-height: 2.75rem; display: flex; align-items: center; gap: .65rem; padding-inline: .85rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface-raised); box-shadow: var(--shadow-card); }
+  .shop-search:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 11%, transparent), var(--shadow-card); }
+  .shop-search svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: var(--color-accent); stroke-width: 1.8; stroke-linecap: round; }
+  .shop-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: var(--color-text-primary); font-size: .8rem; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+  .empty-products { margin-top: 1.25rem; padding: 2rem; border: 1px dashed var(--color-border); border-radius: 1rem; text-align: center; }
+  .empty-products h3 { color: var(--color-text-primary); font-size: 1rem; font-weight: 620; }
+  .empty-products p, .loading-note { color: var(--color-text-muted); font-size: .72rem; line-height: 1.55; }
+  .empty-products p { margin-top: .35rem; }
+  .loading-note { margin-top: 1rem; }
+  @media (max-width: 960px) { .browser-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); } .shop-search { grid-column: 1 / -1; } .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .browser-controls { display: flex; overflow-x: auto; align-items: end; margin-inline: calc(-1 * var(--site-gutter)); padding: 0 var(--site-gutter) .35rem; scrollbar-width: none; } .browser-controls::-webkit-scrollbar { display: none; } .browser-controls > label { flex: 0 0 9.5rem; } .browser-controls .shop-search { flex-basis: min(78vw, 19rem); } .product-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-product-browser]").forEach((browser) => {
+    const search = browser.querySelector<HTMLInputElement>("[data-product-search]");
+    const type = browser.querySelector<HTMLSelectElement>("[data-product-type]");
+    const price = browser.querySelector<HTMLSelectElement>("[data-product-price]");
+    const sort = browser.querySelector<HTMLSelectElement>("[data-product-sort]");
+    const grid = browser.querySelector<HTMLElement>("[data-product-grid]");
+    const count = browser.querySelector<HTMLElement>("[data-product-count]");
+    const empty = browser.querySelector<HTMLElement>("[data-empty-products]");
+    const cards = Array.from(browser.querySelectorAll<HTMLElement>("[data-shop-product]"));
+
+    const update = () => {
+      const query = search?.value.trim().toLowerCase() ?? "";
+      const selectedType = type?.value ?? "all";
+      const selectedPrice = price?.value ?? "all";
+      const visible = cards.filter((card) => {
+        const searchable = `${card.dataset.name} ${card.dataset.description}`;
+        const amount = Number(card.dataset.price ?? 0);
+        const matches = searchable.includes(query) && (selectedType === "all" || card.dataset.type === selectedType) && (selectedPrice === "all" || (selectedPrice === "free" ? amount === 0 : amount > 0));
+        card.hidden = !matches;
+        return matches;
+      });
+
+      const sortMode = sort?.value ?? "featured";
+      visible.sort((a, b) => {
+        if (sortMode === "newest") return String(b.dataset.date).localeCompare(String(a.dataset.date));
+        if (sortMode === "low") return Number(a.dataset.price) - Number(b.dataset.price);
+        if (sortMode === "high") return Number(b.dataset.price) - Number(a.dataset.price);
+        return Number(b.dataset.featured === "true") - Number(a.dataset.featured === "true") || Number(b.dataset.popularity) - Number(a.dataset.popularity);
+      }).forEach((card) => grid?.append(card));
+
+      if (count) count.textContent = `${visible.length} ${visible.length === 1 ? "product" : "products"}`;
+      if (empty) empty.hidden = visible.length !== 0;
+    };
+
+    [search, type, price, sort].forEach((control) => control?.addEventListener(control instanceof HTMLInputElement ? "input" : "change", update));
+    update();
+  });
+</script>

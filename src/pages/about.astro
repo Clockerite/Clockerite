@@ -1,7 +1,67 @@
 ---
-import DestinationPlaceholder from "../components/shared/DestinationPlaceholder.astro";
+import AboutProfile from "../components/about/AboutProfile.astro";
+import AboutSocials from "../components/about/AboutSocials.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { aboutNotes, profile } from "../data/profile";
 ---
-<BaseLayout title="About" description="The identity and direction behind Clockerite.">
-  <DestinationPlaceholder title="About Clockerite" description="This destination is established for the longer story behind Clockerite. The full page is still being written." />
+
+<BaseLayout title={`About ${profile.displayName}`} description={`Meet ${profile.displayName}, the person behind Clockerite.`}>
+  <main class="about-page" aria-label={`About ${profile.displayName}`}>
+    <div class="about-container">
+      <AboutProfile />
+
+      <div class="badge-rail" aria-label="Skills and interests">
+        {profile.badges.map((badge) => <span class="liquid-glass">{badge}</span>)}
+      </div>
+
+      <section class="about-layout" aria-labelledby="about-introduction">
+        <div class="about-feed">
+          <header class="about-intro">
+            <p class="section-label">About me</p>
+            <h2 id="about-introduction">One spark is all it takes.</h2>
+            <p>{profile.introduction}</p>
+          </header>
+
+          {aboutNotes.map((note) => (
+            <article class="about-note">
+              <p class="note-label">{note.label}</p>
+              <h2>{note.title}</h2>
+              <p>{note.body}</p>
+            </article>
+          ))}
+
+          <div class="about-contact">
+            <p>Have a project, question, or idea?</p>
+            <a href="/contact/">Get in contact <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <AboutSocials />
+      </section>
+    </div>
+  </main>
 </BaseLayout>
+
+<style>
+  .about-page { min-height: 70vh; padding-block: clamp(3rem, 7vw, 6rem); overflow-x: clip; background: var(--color-background); }
+  .about-container { width: min(100%, var(--site-max-width)); margin-inline: auto; padding-inline: var(--site-gutter); box-sizing: border-box; }
+  .badge-rail { display: flex; flex-wrap: wrap; gap: .5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--color-border); }
+  .badge-rail span { min-height: 2rem; display: inline-flex; align-items: center; padding-inline: .75rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface-raised); color: var(--color-text-secondary); font-size: .7rem; font-weight: 550; box-shadow: var(--shadow-card); }
+  .about-layout { display: grid; grid-template-columns: minmax(0, 44rem) minmax(14rem, 19rem); align-items: start; justify-content: space-between; gap: clamp(2rem, 6vw, 5rem); margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .about-feed { min-width: 0; display: grid; gap: 1rem; }
+  .about-intro { padding: clamp(.5rem, 2vw, 1rem) 0 clamp(1.5rem, 4vw, 2.5rem); }
+  .section-label, .note-label { color: var(--color-accent); font-size: .67rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+  .about-intro h2 { max-width: 13ch; margin-top: .65rem; color: var(--color-text-primary); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 640; letter-spacing: -.05em; line-height: 1; text-wrap: balance; }
+  .about-intro > p:last-child { max-width: 59ch; margin-top: 1.15rem; color: var(--color-text-secondary); font-size: clamp(1rem, 1.8vw, 1.08rem); line-height: 1.72; }
+  .about-note { position: relative; overflow: hidden; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface-raised); box-shadow: var(--shadow-card); }
+  .about-note::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: linear-gradient(to bottom, var(--color-accent), transparent 85%); }
+  .about-note h2 { margin-top: .65rem; color: var(--color-text-primary); font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 620; letter-spacing: -.03em; line-height: 1.2; }
+  .about-note > p:last-child { max-width: 62ch; margin-top: .75rem; color: var(--color-text-secondary); font-size: .94rem; line-height: 1.7; }
+  .about-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .5rem; padding: 1.2rem 0; border-top: 1px solid var(--color-border); }
+  .about-contact p { color: var(--color-text-secondary); font-size: .85rem; }
+  .about-contact a { min-height: 2.75rem; display: inline-flex; align-items: center; gap: .5rem; color: var(--color-accent); font-size: .86rem; font-weight: 600; text-decoration: none; }
+  .about-contact a span { transition: transform 160ms ease; }
+  .about-contact a:hover span { transform: translateX(.2rem); }
+  @media (max-width: 820px) { .about-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .about-page { padding-top: 2.25rem; } .badge-rail { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--site-gutter)); padding-inline: var(--site-gutter); scrollbar-width: none; mask-image: linear-gradient(to right, transparent, black var(--site-gutter), black calc(100% - var(--site-gutter)), transparent); } .badge-rail::-webkit-scrollbar { display: none; } .badge-rail span { flex: none; } }
+</style>

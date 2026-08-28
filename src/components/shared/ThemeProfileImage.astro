@@ -1,0 +1,13 @@
+---
+interface Props { class?: string; priority?: boolean; }
+const { class: className, priority = false } = Astro.props;
+---
+<span class:list={["theme-profile-image", className]}>
+  <img class="profile-light" src="/images/profile/clockerite-light.webp" alt="Clockerite profile artwork in blue" width="512" height="512" loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : "auto"} decoding="async" />
+  <img class="profile-dark" src="/images/profile/clockerite-dark.webp" alt="Clockerite profile artwork in purple" width="512" height="512" loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : "auto"} decoding="async" />
+</span>
+<style>
+  .theme-profile-image{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit;background:var(--color-surface-raised)}
+  img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+  .profile-dark{display:none}:global([data-theme="dark"]) .profile-light{display:none}:global([data-theme="dark"]) .profile-dark{display:block}
+</style>
