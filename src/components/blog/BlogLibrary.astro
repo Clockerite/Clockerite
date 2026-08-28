@@ -1,0 +1,485 @@
+---
+import { blogCategories, blogPosts } from "../../data/blog";
+import BlogCard from "./BlogCard.astro";
+---
+
+<section class="blog-library" aria-labelledby="blog-title">
+  <div class="blog-container">
+    <header class="blog-header">
+      <div class="blog-heading">
+        <h1 id="blog-title" class="page-title-gradient">Blog</h1>
+      </div>
+      <label class="blog-search liquid-glass">
+        <span class="sr-only">Search blog posts</span>
+        <input type="search" placeholder="Search Clockerite..." autocomplete="off" data-blog-search />
+        <span class="blog-search-icon liquid-search-button" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+        </span>
+      </label>
+    </header>
+
+    <div class="category-filter-frame">
+    <div class="category-filters" aria-label="Sort blog posts by category">
+      <button type="button" data-category-filter="All" aria-pressed="true">All</button>
+      {
+        blogCategories.map((category) => (
+          <button type="button" data-category-filter={category} aria-pressed="false">
+            {category}
+          </button>
+        ))
+      }
+    </div>
+    </div>
+
+    <p class="results-status sr-only" data-results-status aria-live="polite"></p>
+
+    <div class="blog-layout">
+      <div class="post-feed" data-post-feed>
+        {blogPosts.map((post) => <BlogCard post={post} />)}
+
+        <div class="empty-results hidden" data-empty-results>
+          <h2>No matching notes</h2>
+          <p>Try another search or choose a different category.</p>
+        </div>
+      </div>
+
+      <aside class="recent-posts" aria-labelledby="recent-posts-title">
+        <h2 id="recent-posts-title">Recent</h2>
+
+        <nav class="recent-stream" aria-label="Recent blog post previews" data-recent-stream>
+          <ol>
+            {
+              blogPosts.map((post, index) => (
+                <li>
+                  <a href={`#${post.slug}`}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    {post.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .blog-library {
+    min-height: 70vh;
+    padding-block: clamp(3rem, 7vw, 6rem);
+    background: var(--color-background);
+  }
+
+  .blog-container {
+    width: min(100%, calc(75rem + (2 * var(--site-gutter))));
+    margin-inline: auto;
+    padding-inline: var(--site-gutter);
+    box-sizing: border-box;
+  }
+
+  .blog-header {
+    display: grid;
+    grid-template-columns: minmax(0, 44rem) minmax(14rem, 19rem);
+    align-items: center;
+    justify-content: start;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .blog-heading {
+    width: 100%;
+    min-height: 3.5rem;
+    display: flex;
+    align-items: center;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--color-border);
+  }
+
+  .blog-heading h1 {
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    font-weight: 650;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .blog-search {
+    position: relative;
+    isolation: isolate;
+    align-self: start;
+    margin-top: -0.25rem;
+    min-width: 0;
+    min-height: 3.5rem;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 0.25rem 0.375rem 0.25rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-card);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  [data-theme][data-liquid="true"] .blog-search {
+    background: color-mix(in srgb, var(--color-surface-raised) 94%, transparent);
+  }
+
+  [data-theme][data-liquid="true"] .blog-search::after {
+    background: linear-gradient(125deg, rgba(255,255,255,.18), transparent 28%, transparent 72%, rgba(255,255,255,.07));
+    opacity: .34;
+  }
+
+  .blog-search:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 11%, transparent), var(--shadow-card);
+  }
+
+  .blog-search > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .blog-search-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    color: white;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .blog-search-icon:hover {
+    transform: scale(1.06);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-accent) 24%, transparent);
+  }
+
+  .blog-search-icon svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .blog-search input {
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: 0.875rem;
+  }
+
+  .blog-search input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .category-filter-frame {
+    width: min(100%, 22rem);
+    max-width: 100%;
+    overflow: hidden;
+    margin-top: 1rem;
+    mask-image: linear-gradient(to right, black 0, black calc(100% - 1.25rem), transparent);
+  }
+
+  .category-filter-frame.is-scrolled {
+    mask-image: linear-gradient(to right, transparent, black 1.25rem, black calc(100% - 1.25rem), transparent);
+  }
+
+  .category-filter-frame.is-at-end {
+    mask-image: linear-gradient(to right, transparent, black 1.25rem, black 100%);
+  }
+
+  .category-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.375rem;
+    overflow-x: auto;
+    padding: 0.125rem 1.25rem 0.4rem 0;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+  }
+
+  .category-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-filters button {
+    --filter-color: var(--color-accent);
+    flex: none;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    background: var(--color-surface-raised);
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .category-filters button[data-category-filter="Scripting"] { --filter-color: #c43b78; }
+  .category-filters button[data-category-filter="Building"] { --filter-color: #3b82f6; }
+  .category-filters button[data-category-filter="Modeling"] { --filter-color: #a76ad4; }
+  .category-filters button[data-category-filter="UI/UX"] { --filter-color: #2da772; }
+  .category-filters button[data-category-filter="Design"] { --filter-color: #e58b36; }
+  .category-filters button[data-category-filter="Projects"] { --filter-color: #4aa6b5; }
+
+  .category-filters button:hover {
+    border-color: color-mix(in srgb, var(--filter-color) 50%, var(--color-border));
+    background: color-mix(in srgb, var(--filter-color) 10%, var(--color-surface-raised));
+    color: var(--filter-color);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--filter-color) 35%, transparent);
+  }
+
+  .category-filters button[aria-pressed="true"] {
+    border-color: color-mix(in srgb, var(--filter-color) 50%, var(--color-border));
+    background: color-mix(in srgb, var(--filter-color) 10%, var(--color-surface-raised));
+    color: var(--filter-color);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--filter-color) 35%, transparent);
+  }
+
+  .blog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 44rem) minmax(14rem, 19rem);
+    align-items: start;
+    justify-content: start;
+    gap: clamp(2rem, 5vw, 4rem);
+    margin-top: 2.5rem;
+  }
+
+  .post-feed {
+    min-width: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .recent-posts {
+    position: sticky;
+    top: 7rem;
+    min-width: 0;
+  }
+
+  .recent-posts > h2 {
+    margin-top: 0;
+    color: var(--color-text-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1rem;
+    text-transform: uppercase;
+  }
+
+  .recent-stream {
+    max-height: 22rem;
+    overflow-y: auto;
+    margin-top: 0.75rem;
+    padding-right: 0.5rem;
+    padding-bottom: 5rem;
+    mask-image: linear-gradient(to bottom, black 0%, black 54%, transparent 88%);
+    scrollbar-width: none;
+    overscroll-behavior-block: contain;
+  }
+
+  .recent-stream::-webkit-scrollbar {
+    display: none;
+  }
+
+  .recent-stream.is-scrolled {
+    mask-image: linear-gradient(to bottom, transparent 0%, black 13%, black 54%, transparent 88%);
+  }
+
+  .recent-stream.is-at-end {
+    mask-image: linear-gradient(to bottom, transparent 0%, black 13%, black 100%);
+  }
+
+  .recent-stream ol {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .recent-stream li {
+    width: 100%;
+  }
+
+  .recent-stream a {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.75rem 0.5rem;
+    border-radius: 0.625rem;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+
+  .recent-stream a:hover {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+  }
+
+  .recent-stream a span {
+    color: var(--color-accent);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+  }
+
+  .empty-results {
+    padding: 2rem;
+    border: 1px dashed var(--color-border);
+    border-radius: 1rem;
+    text-align: center;
+  }
+
+  .empty-results h2 {
+    color: var(--color-text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .empty-results p {
+    margin-top: 0.375rem;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 800px) {
+    .blog-header {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    .blog-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .blog-heading {
+      min-height: auto;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .blog-search {
+      width: 100%;
+      margin-top: 0;
+    }
+
+    .category-filters {
+      justify-content: flex-start;
+    }
+
+    .post-feed {
+      width: 100%;
+      max-width: 42rem;
+      margin-inline: auto;
+    }
+
+    .recent-posts {
+      position: static;
+      width: 100%;
+      max-width: 42rem;
+      margin-inline: auto;
+    }
+
+    .recent-stream {
+      max-height: none;
+      overflow: visible;
+      padding: 0;
+      mask-image: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-search-icon { transition: none; }
+  }
+</style>
+
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>("[data-blog-search]");
+  const filterButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-category-filter]")
+  );
+  const postCards = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-blog-card]")
+  );
+  const emptyResults = document.querySelector<HTMLElement>("[data-empty-results]");
+  const resultsStatus = document.querySelector<HTMLElement>("[data-results-status]");
+
+  let activeCategory = "All";
+
+  function updatePosts() {
+    const query = searchInput?.value.trim().toLowerCase() ?? "";
+    let visibleCount = 0;
+
+    postCards.forEach((card) => {
+      const matchesCategory =
+        activeCategory === "All" || card.dataset.category === activeCategory;
+      const matchesSearch = (card.dataset.search ?? "").includes(query);
+      const visible = matchesCategory && matchesSearch;
+
+      card.classList.toggle("hidden", !visible);
+
+      if (visible) visibleCount += 1;
+    });
+
+    emptyResults?.classList.toggle("hidden", visibleCount !== 0);
+
+    if (resultsStatus) {
+      resultsStatus.textContent = `${visibleCount} ${visibleCount === 1 ? "post" : "posts"} shown.`;
+    }
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.categoryFilter ?? "All";
+
+      filterButtons.forEach((item) => {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+
+      updatePosts();
+    });
+  });
+
+  searchInput?.addEventListener("input", updatePosts);
+  updatePosts();
+
+  const recentStream = document.querySelector<HTMLElement>("[data-recent-stream]");
+
+  function updateRecentFade() {
+    if (!recentStream) return;
+
+    const remainingScroll = recentStream.scrollHeight - recentStream.clientHeight - recentStream.scrollTop;
+    recentStream.classList.toggle("is-scrolled", recentStream.scrollTop > 4);
+    recentStream.classList.toggle("is-at-end", remainingScroll < 4);
+
+  }
+
+  recentStream?.addEventListener("scroll", updateRecentFade, { passive: true });
+  window.addEventListener("resize", updateRecentFade, { passive: true });
+  updateRecentFade();
+
+  const filterFrame = document.querySelector<HTMLElement>(".category-filter-frame");
+  const filterScroller = document.querySelector<HTMLElement>(".category-filters");
+
+  function updateFilterFade() {
+    if (!filterFrame || !filterScroller) return;
+    const remaining = filterScroller.scrollWidth - filterScroller.clientWidth - filterScroller.scrollLeft;
+    filterFrame.classList.toggle("is-scrolled", filterScroller.scrollLeft > 4);
+    filterFrame.classList.toggle("is-at-end", remaining < 4);
+  }
+
+  filterScroller?.addEventListener("scroll", updateFilterFade, { passive: true });
+  window.addEventListener("resize", updateFilterFade, { passive: true });
+  updateFilterFade();
+</script>

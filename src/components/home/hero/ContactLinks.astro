@@ -1,0 +1,33 @@
+<div class="contact-links flex flex-wrap gap-x-7 gap-y-3 text-base">
+  <a
+    href="/contact/"
+    class="inline-flex min-h-11 items-center px-1 py-1.5 font-medium text-accent hover:underline"
+  >
+    Get in Contact →
+  </a>
+
+  <a
+    href="/about/"
+    class="inline-flex min-h-11 items-center px-1 py-1.5 text-text-secondary hover:text-text-primary"
+  >
+    About Clockerite
+  </a>
+</div>
+
+<style>
+  .contact-links {
+    width: fit-content;
+  }
+
+  .contact-links a:hover {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2rem;
+  }
+
+  @media (max-width: 950px) {
+    .contact-links {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+</style>

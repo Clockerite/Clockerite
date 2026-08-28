@@ -1,0 +1,49 @@
+---
+import type { ShopProduct } from "../../data/shop";
+interface Props { product: ShopProduct; }
+const { product } = Astro.props;
+---
+
+<article class:list={["product-card", { featured: product.featured }]} style={`--product-accent: ${product.accent}`}>
+  <div class={`product-image product-image--${product.shape}`} aria-hidden="true">
+    <span>{product.category}</span>
+    <div class="product-form"><i></i><i></i><i></i></div>
+  </div>
+  <div class="product-copy">
+    <div class="product-line"><h2>{product.name}</h2><span>{product.price}</span></div>
+    <p>{product.description}</p>
+    <div class="product-foot"><span><i aria-hidden="true"></i>{product.status}</span><button type="button" disabled>Not available yet</button></div>
+  </div>
+</article>
+
+<style>
+  .product-card { min-width: 0; overflow: hidden; border: 1px solid var(--color-border); border-radius: 1.25rem; background: var(--color-surface-raised); box-shadow: var(--shadow-card); }
+  .product-card.featured { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(17rem, .7fr); }
+  .product-image { position: relative; isolation: isolate; min-height: 17rem; display: grid; place-items: center; overflow: hidden; background: color-mix(in srgb, var(--product-accent) 12%, var(--color-surface)); }
+  .featured .product-image { min-height: 25rem; }
+  .product-image > span { position: absolute; left: 1rem; top: 1rem; z-index: 3; color: color-mix(in srgb, var(--product-accent) 80%, var(--color-text-primary)); font-size: .65rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+  .product-image::before, .product-image::after { content: ""; position: absolute; border-radius: 50%; background: color-mix(in srgb, var(--product-accent) 18%, transparent); filter: blur(1px); }
+  .product-image::before { width: 75%; aspect-ratio: 1; left: -28%; top: -45%; }
+  .product-image::after { width: 48%; aspect-ratio: 1; right: -15%; bottom: -30%; }
+  .product-form { position: relative; width: min(56%, 13rem); aspect-ratio: 1; transition: transform 260ms ease; }
+  .product-form i { position: absolute; inset: 12%; border: 1px solid color-mix(in srgb, var(--product-accent) 65%, var(--color-border)); background: color-mix(in srgb, var(--color-surface-raised) 76%, transparent); box-shadow: .65rem .8rem 2rem color-mix(in srgb, var(--product-accent) 18%, transparent); backdrop-filter: blur(8px); }
+  .product-form i:nth-child(2) { transform: rotate(18deg) scale(.78); }
+  .product-form i:nth-child(3) { transform: rotate(-18deg) scale(.55); background: var(--product-accent); }
+  .product-image--orb .product-form i { border-radius: 50%; }
+  .product-image--soft .product-form i { border-radius: 42% 58% 64% 36% / 52% 35% 65% 48%; }
+  .product-image--frame .product-form i { background: transparent; border-width: 2px; }
+  .product-image--stack .product-form i { border-radius: .3rem; }
+  .product-card:hover .product-form { transform: translateY(-.35rem) rotate(2deg); }
+  .product-copy { padding: clamp(1.2rem, 3vw, 1.7rem); }
+  .featured .product-copy { display: flex; flex-direction: column; justify-content: center; }
+  .product-line { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+  h2 { color: var(--color-text-primary); font-size: clamp(1.2rem, 2.5vw, 1.65rem); font-weight: 630; letter-spacing: -.03em; line-height: 1.15; }
+  .product-line > span { flex: none; color: var(--color-text-muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+  p { margin-top: .65rem; color: var(--color-text-secondary); font-size: .87rem; line-height: 1.6; }
+  .product-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.25rem; }
+  .product-foot > span { display: inline-flex; align-items: center; gap: .4rem; color: var(--color-text-muted); font-size: .7rem; }
+  .product-foot i { width: .42rem; height: .42rem; border-radius: 50%; background: var(--product-accent); }
+  button { min-height: 2.25rem; padding-inline: .75rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-muted); background: var(--color-surface); font-size: .7rem; cursor: not-allowed; }
+  @media (max-width: 760px) { .product-card.featured { grid-column: auto; grid-template-columns: none; } .featured .product-image { min-height: 19rem; } }
+  @media (hover: none) { .product-card:hover .product-form { transform: none; } }
+</style>

@@ -1,0 +1,152 @@
+---
+import { vouches } from "../../data/vouches";
+import VouchCard from "../home/vouches/VouchCard.astro";
+---
+
+<section class="vouches-library" aria-labelledby="vouches-page-title">
+  <div class="vouches-container">
+    <header class="vouches-header">
+      <h1 id="vouches-page-title" class="page-title-gradient">Vouches</h1>
+      <button class="add-vouch liquid-glass" type="button" data-open-vouch-dialog>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        Add
+      </button>
+    </header>
+
+    <div class="vouches-grid">
+      {vouches.map((vouch) => <VouchCard vouch={vouch} />)}
+    </div>
+  </div>
+
+  <dialog class="vouch-dialog" data-vouch-dialog aria-labelledby="add-vouch-title">
+    <div class="dialog-content">
+      <header>
+        <div>
+          <p>Submission preview</p>
+          <h2 id="add-vouch-title">Vouch</h2>
+        </div>
+        <button type="button" class="dialog-close" data-close-vouch-dialog aria-label="Close Vouch panel">×</button>
+      </header>
+      <p class="dialog-copy">Preview your vouch here. Public submission and moderation are not connected yet.</p>
+
+      <form class="vouch-form" data-vouch-preview-form>
+        <div class="profile-field">
+          <div class="profile-preview" data-profile-preview>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5.5 20c.8-3.4 3.1-5 6.5-5s5.7 1.6 6.5 5" /></svg>
+          </div>
+          <div class="profile-actions">
+            <span class="field-label">Profile image <small>Optional</small></span>
+            <div>
+              <label class="image-button">
+                <span data-image-action-label>Choose image</span>
+                <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-vouch-image />
+              </label>
+              <button class="remove-image" type="button" data-remove-vouch-image hidden>Remove</button>
+            </div>
+            <p class="image-note" data-image-note>PNG, JPEG, WebP, or GIF. Preview only.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label><span>Name</span><input name="displayName" autocomplete="name" maxlength="100" /></label>
+          <label><span>Username</span><input name="username" autocomplete="off" maxlength="50" /></label>
+        </div>
+        <label class="vouch-message"><span>Vouch</span><textarea name="message" rows="5" maxlength="1200"></textarea></label>
+        <button type="button" class="unavailable-button" disabled>Submission coming later</button>
+      </form>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .vouches-library { min-height: 70vh; padding-block: clamp(3rem, 7vw, 6rem); background: var(--color-background); }
+  .vouches-container { width: min(100%, calc(75rem + (2 * var(--site-gutter)))); margin-inline: auto; padding-inline: var(--site-gutter); box-sizing: border-box; }
+  .vouches-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
+  .vouches-header h1 { font-size: clamp(2.25rem, 4vw, 3rem); font-weight: 650; letter-spacing: -.045em; line-height: 1; }
+  .add-vouch { min-height: 2.5rem; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .8rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface-raised); color: var(--color-text-secondary); font-size: .75rem; font-weight: 600; box-shadow: var(--shadow-card); }
+  .add-vouch:hover { color: var(--color-accent); border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border)); }
+  .add-vouch svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .vouches-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 1rem; margin-top: 2rem; }
+  .vouch-dialog { inset: 0; width: 34rem; max-width: calc(100vw - (2 * var(--site-gutter))); max-height: min(90dvh, 48rem); margin: auto; padding: 0; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 1.25rem; background: var(--color-surface-raised); color: var(--color-text-primary); box-shadow: var(--shadow-raised); box-sizing: border-box; }
+  .vouch-dialog::backdrop { background: color-mix(in srgb, var(--color-background) 55%, transparent); backdrop-filter: blur(6px); }
+  .dialog-content { min-width: 0; padding: 1.25rem; box-sizing: border-box; }
+  .dialog-content header { display: flex; justify-content: space-between; gap: 1rem; }
+  .dialog-content header p { color: var(--color-accent); font-size: .65rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+  .dialog-content h2 { margin-top: .25rem; font-size: clamp(1.75rem, 5vw, 2.15rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+  .dialog-close { width: 2.5rem; height: 2.5rem; flex: none; border-radius: 999px; color: var(--color-text-muted); font-size: 1.25rem; }
+  .dialog-close:hover { background: var(--color-surface); color: var(--color-text-primary); }
+  .dialog-copy { margin-top: 1rem; color: var(--color-text-secondary); font-size: .875rem; line-height: 1.6; }
+  .vouch-form { min-width: 0; max-width: 100%; display: grid; gap: 1rem; margin-top: 1.25rem; }
+  .profile-field { min-width: 0; max-width: 100%; display: flex; align-items: center; gap: .75rem; padding: .75rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); box-sizing: border-box; }
+  .profile-preview { width: 3rem; height: 3rem; display: grid; flex: none; place-items: center; overflow: hidden; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface-raised); color: var(--color-text-muted); }
+  .profile-preview svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .profile-preview img { width: 100%; height: 100%; object-fit: cover; }
+  .profile-actions { min-width: 0; max-width: 100%; display: grid; gap: .4rem; overflow-wrap: anywhere; }
+  .profile-actions > div { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  .field-label, .vouch-form label > span { display: block; color: var(--color-text-secondary); font-size: .75rem; font-weight: 600; }
+  .field-label small { margin-left: .3rem; color: var(--color-text-muted); font-size: .65rem; font-weight: 500; }
+  .image-button, .remove-image { min-height: 2.25rem; display: inline-flex; align-items: center; padding-inline: .7rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-secondary); font-size: .7rem; font-weight: 600; cursor: pointer; }
+  .image-button:hover, .remove-image:hover { border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border)); color: var(--color-accent); }
+  .image-button:has(input:focus-visible), .remove-image:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .image-button input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .image-note { color: var(--color-text-muted); font-size: .65rem; line-height: 1.4; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .vouch-form label { min-width: 0; display: grid; gap: .4rem; }
+  .vouch-form input:not([type="file"]), .vouch-form textarea { width: 100%; border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-surface); color: var(--color-text-primary); font: inherit; font-size: .875rem; box-sizing: border-box; }
+  .vouch-form input:not([type="file"]) { min-height: 2.75rem; padding-inline: .75rem; }
+  .vouch-form textarea { min-height: 7rem; padding: .7rem .75rem; resize: vertical; line-height: 1.55; }
+  .vouch-form input:not([type="file"]):focus-visible, .vouch-form textarea:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-color: transparent; }
+  .unavailable-button { width: 100%; min-height: 2.75rem; margin-top: 1rem; border-radius: 999px; background: var(--color-accent); color: white; font-size: .8125rem; font-weight: 600; opacity: .5; }
+  @media (max-width: 700px) { .vouches-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .dialog-content { padding: 1rem; } .form-grid { grid-template-columns: 1fr; } .profile-field { align-items: flex-start; flex-direction: column; } }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-vouch-dialog]");
+  document.querySelector("[data-open-vouch-dialog]")?.addEventListener("click", () => dialog?.showModal());
+  document.querySelector("[data-close-vouch-dialog]")?.addEventListener("click", () => dialog?.close());
+  dialog?.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+
+  const imageInput = dialog?.querySelector<HTMLInputElement>("[data-vouch-image]");
+  const imagePreview = dialog?.querySelector<HTMLElement>("[data-profile-preview]");
+  const removeImage = dialog?.querySelector<HTMLButtonElement>("[data-remove-vouch-image]");
+  const imageActionLabel = dialog?.querySelector<HTMLElement>("[data-image-action-label]");
+  const imageNote = dialog?.querySelector<HTMLElement>("[data-image-note]");
+  let imageUrl = "";
+
+  function clearVouchImage() {
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
+    imageUrl = "";
+    if (imageInput) imageInput.value = "";
+    imagePreview?.querySelector("img")?.remove();
+    imagePreview?.querySelector("svg")?.removeAttribute("hidden");
+    if (removeImage) removeImage.hidden = true;
+    if (imageActionLabel) imageActionLabel.textContent = "Choose image";
+    if (imageNote) imageNote.textContent = "PNG, JPEG, WebP, or GIF. Preview only.";
+  }
+
+  imageInput?.addEventListener("change", () => {
+    const file = imageInput.files?.[0];
+    if (!file) return clearVouchImage();
+    const allowed = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+    if (!allowed.includes(file.type) || file.size > 5 * 1024 * 1024) {
+      clearVouchImage();
+      if (imageNote) imageNote.textContent = "Choose a PNG, JPEG, WebP, or GIF no larger than 5 MB.";
+      return;
+    }
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
+    imageUrl = URL.createObjectURL(file);
+    const image = document.createElement("img");
+    image.src = imageUrl;
+    image.alt = "Selected profile image preview";
+    imagePreview?.querySelector("img")?.remove();
+    imagePreview?.querySelector("svg")?.setAttribute("hidden", "");
+    imagePreview?.append(image);
+    if (removeImage) removeImage.hidden = false;
+    if (imageActionLabel) imageActionLabel.textContent = "Replace image";
+    if (imageNote) imageNote.textContent = "Profile image selected. Preview only.";
+  });
+
+  removeImage?.addEventListener("click", clearVouchImage);
+  dialog?.addEventListener("close", clearVouchImage);
+</script>

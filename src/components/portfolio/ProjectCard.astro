@@ -1,0 +1,54 @@
+---
+import type { PortfolioProject } from "../../data/portfolio";
+
+interface Props { project: PortfolioProject; index: number; }
+const { project, index } = Astro.props;
+---
+
+<article class={`project-card project-card--${project.size}`} style={`--project-accent: ${project.accent}`}>
+  <div class={`project-visual project-visual--${project.format}`} aria-hidden="true">
+    <span class="visual-index">{String(index + 1).padStart(2, "0")}</span>
+    <div class="visual-orbit"></div>
+    <div class="visual-plane visual-plane--one"></div>
+    <div class="visual-plane visual-plane--two"></div>
+    <span class="visual-type">{project.format}</span>
+  </div>
+  <div class="project-copy">
+    <div class="project-meta"><span>{project.category}</span><span>{project.year}</span></div>
+    <h2>{project.title}</h2>
+    <p>{project.summary}</p>
+    <div class="project-status"><i aria-hidden="true"></i>{project.status}</div>
+  </div>
+</article>
+
+<style>
+  .project-card { min-width: 0; display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--color-border); border-radius: 1.25rem; background: var(--color-surface-raised); box-shadow: var(--shadow-card); }
+  .project-card--wide { grid-column: span 2; grid-template-columns: minmax(0, 1.35fr) minmax(16rem, .65fr); grid-template-rows: none; }
+  .project-card--tall { grid-row: span 2; }
+  .project-visual { position: relative; isolation: isolate; min-height: 17rem; overflow: hidden; background: color-mix(in srgb, var(--project-accent) 13%, var(--color-surface)); }
+  .project-card--tall .project-visual { min-height: 25rem; }
+  .project-card--wide .project-visual { min-height: 22rem; }
+  .project-visual::before { content: ""; position: absolute; width: 70%; aspect-ratio: 1; right: -15%; top: -35%; border: 1px solid color-mix(in srgb, var(--project-accent) 55%, transparent); border-radius: 50%; box-shadow: 0 0 5rem color-mix(in srgb, var(--project-accent) 22%, transparent); }
+  .visual-index, .visual-type { position: absolute; z-index: 3; color: color-mix(in srgb, var(--project-accent) 78%, var(--color-text-primary)); font-size: .65rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+  .visual-index { top: 1rem; left: 1rem; }
+  .visual-type { right: 1rem; bottom: 1rem; }
+  .visual-orbit { position: absolute; width: 42%; aspect-ratio: 1; left: 28%; top: 22%; border: 1px solid color-mix(in srgb, var(--project-accent) 68%, transparent); border-radius: 50%; transform: rotate(-18deg); }
+  .visual-orbit::after { content: ""; position: absolute; width: 24%; aspect-ratio: 1; right: 0; top: 8%; border-radius: 50%; background: var(--project-accent); box-shadow: 0 0 1.5rem color-mix(in srgb, var(--project-accent) 55%, transparent); }
+  .visual-plane { position: absolute; border: 1px solid color-mix(in srgb, var(--project-accent) 45%, var(--color-border)); background: color-mix(in srgb, var(--color-surface-raised) 72%, transparent); backdrop-filter: blur(8px); }
+  .visual-plane--one { width: 48%; height: 34%; left: 14%; top: 34%; transform: rotate(-7deg); }
+  .visual-plane--two { width: 34%; height: 48%; right: 14%; top: 28%; transform: rotate(9deg); }
+  .project-visual--motion .visual-plane { border-radius: 50%; }
+  .project-visual--system .visual-plane { background-image: linear-gradient(color-mix(in srgb, var(--project-accent) 24%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--project-accent) 24%, transparent) 1px, transparent 1px); background-size: 1.1rem 1.1rem; }
+  .project-visual--object .visual-plane { border-radius: 45% 55% 38% 62% / 57% 35% 65% 43%; }
+  .project-copy { min-width: 0; display: flex; flex-direction: column; padding: clamp(1.25rem, 3vw, 2rem); }
+  .project-meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--color-text-muted); font-size: .67rem; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; }
+  h2 { margin-top: .85rem; color: var(--color-text-primary); font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 630; letter-spacing: -.035em; line-height: 1.08; }
+  p { margin-top: .75rem; color: var(--color-text-secondary); font-size: .9rem; line-height: 1.65; }
+  .project-status { display: flex; align-items: center; gap: .45rem; margin-top: auto; padding-top: 1.5rem; color: var(--color-text-muted); font-size: .72rem; }
+  .project-status i { width: .45rem; height: .45rem; border-radius: 50%; background: var(--project-accent); box-shadow: 0 0 .75rem color-mix(in srgb, var(--project-accent) 45%, transparent); }
+  .project-card:hover .visual-plane--one { transform: rotate(-4deg) translateY(-.2rem); }
+  .project-card:hover .visual-plane--two { transform: rotate(6deg) translateY(.2rem); }
+  .visual-plane { transition: transform 260ms ease; }
+  @media (max-width: 760px) { .project-card--wide { grid-column: auto; grid-template-columns: none; grid-template-rows: auto 1fr; } .project-card--tall { grid-row: auto; } .project-card--tall .project-visual, .project-card--wide .project-visual { min-height: 18rem; } }
+  @media (hover: none) { .project-card:hover .visual-plane--one { transform: rotate(-7deg); } .project-card:hover .visual-plane--two { transform: rotate(9deg); } }
+</style>

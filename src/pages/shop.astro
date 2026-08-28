@@ -1,0 +1,51 @@
+---
+import ProductCard from "../components/shop/ProductCard.astro";
+import { shopProducts } from "../data/shop";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Shop" description="A preview of future Clockerite objects, prints, and digital releases.">
+  <main class="shop-page" aria-labelledby="shop-title">
+    <div class="shop-container">
+      <header class="shop-header">
+        <div>
+          <p>Objects · print · digital</p>
+          <h1 id="shop-title" class="page-title-gradient">Shop</h1>
+        </div>
+        <div class="shop-state"><i aria-hidden="true"></i><span>Preview shelf</span></div>
+      </header>
+      <div class="shop-note" role="note">
+        <span>01 / not open yet</span>
+        <p>A first look at things being considered. Purchasing and checkout are not connected.</p>
+      </div>
+      <section class="product-shelf" aria-label="Clockerite product concepts">
+        {shopProducts.map((product) => <ProductCard product={product} />)}
+      </section>
+      <footer class="shop-footer">
+        <p>Temporary product concepts for testing this presentation system.</p>
+        <a href="/contact/">Ask about a future release <span aria-hidden="true">→</span></a>
+      </footer>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .shop-page { min-height: 70vh; padding-block: clamp(3rem, 7vw, 6rem); overflow-x: clip; background: var(--color-background); }
+  .shop-container { width: min(100%, calc(75rem + (2 * var(--site-gutter)))); margin-inline: auto; padding-inline: var(--site-gutter); box-sizing: border-box; }
+  .shop-header { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
+  .shop-header p { margin-bottom: .65rem; color: var(--color-text-muted); font-size: .67rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+  h1 { font-size: clamp(2.45rem, 6vw, 4.5rem); font-weight: 670; letter-spacing: -.06em; line-height: .95; }
+  .shop-state { display: inline-flex; align-items: center; gap: .5rem; padding-bottom: .35rem; color: var(--color-text-muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+  .shop-state i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 1rem color-mix(in srgb, var(--color-accent) 48%, transparent); }
+  .shop-note { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; margin-top: 1.25rem; padding: 1rem 1.15rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); }
+  .shop-note span { color: var(--color-accent); font-size: .67rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .shop-note p { max-width: 58ch; color: var(--color-text-secondary); font-size: .8rem; line-height: 1.55; }
+  .product-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.25rem); margin-top: 1.25rem; }
+  .shop-footer { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); }
+  .shop-footer p { color: var(--color-text-muted); font-size: .75rem; line-height: 1.5; }
+  .shop-footer a { min-height: 2.75rem; display: inline-flex; flex: none; align-items: center; gap: .5rem; color: var(--color-accent); font-size: .82rem; font-weight: 600; text-decoration: none; }
+  .shop-footer a span { transition: transform 180ms ease; }
+  .shop-footer a:hover span { transform: translateX(.2rem); }
+  @media (max-width: 760px) { .product-shelf { grid-template-columns: 1fr; } .shop-note { grid-template-columns: 1fr; gap: .35rem; } .shop-footer { align-items: start; flex-direction: column; } }
+  @media (max-width: 430px) { .shop-state { display: none; } }
+</style>

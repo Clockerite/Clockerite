@@ -1,10 +1,10 @@
 ---
-import Header from "../components/global/Header.astro";
-import Footer from "../components/global/Footer.astro";
-import LiquidFilter from "../components/global/liquid/LiquidFilter.astro";
+import LiquidFilter from "../components/effects/liquid-glass/LiquidFilter.astro";
+import SiteFooter from "../components/layout/SiteFooter.astro";
+import SiteHeader from "../components/layout/SiteHeader.astro";
 
 import "../styles/global.css";
-import "../styles/liquidglass.css";
+import "../styles/liquid-glass.css";
 
 interface Props {
   title: string;
@@ -74,16 +74,16 @@ const pageTitle =
 
     <LiquidFilter />
 
-    <Header />
+    <SiteHeader />
 
     <main class="flex-1">
       <slot />
     </main>
 
-    <Footer />
+    <SiteFooter />
 
     <script>
-      import "../components/global/sound/interaction-sounds.ts";
+      import "../scripts/interaction-sounds.ts";
     </script>
 
   </body>

@@ -1,0 +1,120 @@
+<button
+  type="button"
+  class="settings-control"
+  data-theme-toggle
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41" />
+  </svg>
+
+  <span data-theme-label>
+    Theme
+  </span>
+</button>
+
+<script>
+  const STORAGE_KEY =
+    "clockerite-theme";
+
+
+  function currentTheme():
+    "light" | "dark" {
+
+    return document.documentElement
+      .getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
+
+  }
+
+
+  function updateLabel() {
+
+    const label =
+      document.querySelector<HTMLSpanElement>(
+        "[data-theme-label]"
+      );
+
+    if (!label) return;
+
+    label.textContent =
+      currentTheme() === "dark"
+      ? "Dark"
+      : "Light";
+
+  }
+
+
+  function setTheme(
+    theme: "light" | "dark"
+  ) {
+
+    document.documentElement
+      .setAttribute(
+        "data-theme",
+        theme
+      );
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      theme
+    );
+
+    updateLabel();
+
+  }
+
+
+  const toggle =
+    document.querySelector<HTMLButtonElement>(
+      "[data-theme-toggle]"
+    );
+
+
+  toggle?.addEventListener(
+    "click",
+    () => {
+
+      setTheme(
+        currentTheme() === "dark"
+          ? "light"
+          : "dark"
+      );
+
+    }
+  );
+
+
+  const savedTheme =
+    localStorage.getItem(
+      STORAGE_KEY
+    );
+
+
+  if (
+    savedTheme === "light" ||
+    savedTheme === "dark"
+  ) {
+
+    setTheme(
+      savedTheme
+    );
+
+  } else {
+
+    updateLabel();
+
+  }
+</script>

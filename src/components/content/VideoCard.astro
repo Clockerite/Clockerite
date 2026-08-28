@@ -1,0 +1,144 @@
+---
+import type { VideoEntry } from "../../data/content";
+
+interface Props {
+  video: VideoEntry;
+}
+
+const { video } = Astro.props;
+
+function getYouTubeVideoId(youtubeUrl: string): string {
+  const url = new URL(youtubeUrl);
+  const hostname = url.hostname.replace(/^www\./, "");
+
+  let videoId = "";
+
+  if (hostname === "youtu.be") {
+    videoId = url.pathname.split("/").filter(Boolean)[0] ?? "";
+  } else if (hostname === "youtube.com" || hostname === "m.youtube.com") {
+    if (url.pathname === "/watch") {
+      videoId = url.searchParams.get("v") ?? "";
+    } else {
+      const [kind, id] = url.pathname.split("/").filter(Boolean);
+
+      if (["embed", "shorts", "live"].includes(kind)) {
+        videoId = id ?? "";
+      }
+    }
+  }
+
+  if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+    throw new Error(`Unsupported YouTube URL: ${youtubeUrl}`);
+  }
+
+  return videoId;
+}
+
+const videoId = getYouTubeVideoId(video.youtubeUrl);
+const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}`;
+---
+
+<article class="video-card">
+  <div class="video-frame">
+    <iframe
+      src={embedUrl}
+      title={video.title}
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+  <div class="video-details">
+    {video.category && <p class="video-category">{video.category}</p>}
+
+    <h2 class="video-title">{video.title}</h2>
+
+    {video.description && (
+      <p class="video-description">{video.description}</p>
+    )}
+  </div>
+</article>
+
+<style>
+  .video-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-card);
+  }
+
+  .video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background:
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)),
+        var(--color-surface)
+      );
+  }
+
+  .video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-details {
+    padding: 1.25rem;
+  }
+
+  .video-category {
+    color: var(--color-accent);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1rem;
+    text-transform: uppercase;
+  }
+
+  .video-title {
+    margin-top: 0.375rem;
+    color: var(--color-text-primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.75rem;
+  }
+
+  .video-description {
+    max-width: 68ch;
+    margin-top: 0.5rem;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .video-card {
+      border-radius: 1.25rem;
+    }
+
+    .video-details {
+      padding: 1.5rem;
+    }
+
+    .video-title {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+
+    .video-description {
+      font-size: 1rem;
+      line-height: 1.625rem;
+    }
+  }
+</style>

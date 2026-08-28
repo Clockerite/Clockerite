@@ -1,0 +1,127 @@
+---
+import type { BlogPostPreview } from "../../data/blog";
+
+interface Props { post: BlogPostPreview; }
+
+const { post } = Astro.props;
+const displayDate = new Intl.DateTimeFormat("en-US", {
+  month: "long", day: "numeric", year: "numeric",
+}).format(new Date(`${post.date}T00:00:00`));
+const sections = post.sections ?? [{
+  paragraphs: [
+    post.excerpt,
+    "This preview article is using the shared Clockerite reading layout. Its full writing and imagery can be added to the post data without rebuilding the page.",
+  ],
+  visual: "space" as const,
+}];
+---
+
+<main class="article-stage">
+  <a class="back-link" href="/blog/">← Take me back to Blog</a>
+
+  <div class="article-grid">
+    <aside class="promo-column promo-column-left" aria-label="Clockerite highlights">
+      <div class="promo-stage promo-from-left" data-promo-stage>
+        <a class="promo-panel promo-panel-tall liquid-glass" href="/content/">
+          <span>Clockerite</span><strong>Watch the work take shape.</strong><small>Explore Content →</small>
+        </a>
+      </div>
+      <div class="promo-stage promo-stage-later promo-from-left" data-promo-stage>
+        <a class="promo-panel liquid-glass" href="/vouches/">
+          <span>From the community</span><strong>Vouches</strong><small>See every vouch →</small>
+        </a>
+      </div>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <div class="article-meta">
+          <span>{post.category}</span><span aria-hidden="true">·</span>
+          <span>{post.readingTime}</span><span aria-hidden="true">·</span>
+          <time datetime={post.date}>{displayDate}</time>
+        </div>
+        <h1 class="page-title-gradient">{post.title}</h1>
+        <p>{post.excerpt}</p>
+      </header>
+
+      {sections.map((section, index) => (
+        <section class="article-section">
+          {section.heading && <h2>{section.heading}</h2>}
+          {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {section.visual && (
+            <figure class={`article-visual article-visual-${section.visual}`} aria-label="Decorative Clockerite study">
+              <span></span><span></span><span></span>
+            </figure>
+          )}
+          {index === 0 && <div class="pull-note">Build the idea clearly before building it quickly.</div>}
+        </section>
+      ))}
+    </article>
+
+    <aside class="promo-column promo-column-right" aria-label="More from Clockerite">
+      <div class="promo-stage promo-from-right" data-promo-stage>
+        <a class="promo-panel liquid-glass" href="/contact/">
+          <span>Have an idea?</span><strong>Start a conversation.</strong><small>Get in contact →</small>
+        </a>
+      </div>
+      <div class="promo-stage promo-stage-later promo-from-right" data-promo-stage>
+        <a class="promo-panel promo-panel-short liquid-glass" href="/content/">
+          <span>More to explore</span><strong>Content</strong><small>Open the library →</small>
+        </a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<style>
+  .article-stage { min-height: 75vh; padding: clamp(2.5rem, 6vw, 5rem) var(--site-gutter) 6rem; background: var(--color-background); }
+  .back-link { display: block; width: min(100%, 76rem); margin: 0 auto 2rem; padding-left: .125rem; color: var(--color-accent); font-size: .875rem; font-weight: 600; text-decoration: none; }
+  .back-link:hover { text-decoration: underline; text-underline-offset: .2rem; }
+  .article-grid { width: min(100%, 76rem); margin-inline: auto; display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 42rem) minmax(9rem, 13rem); justify-content: center; align-items: start; gap: clamp(1.25rem, 3vw, 2.5rem); }
+  .article-body { min-width: 0; }
+  .article-header { padding-bottom: clamp(2rem, 5vw, 3.5rem); border-bottom: 1px solid var(--color-border); }
+  .article-meta { display: flex; flex-wrap: wrap; gap: .45rem; color: var(--color-text-muted); font-size: .6875rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+  h1 { max-width: 15ch; margin-top: 1rem; color: var(--color-text-primary); font-size: clamp(2.25rem, 6vw, 4.25rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.02; }
+  .article-header > p { max-width: 58ch; margin-top: 1.25rem; color: var(--color-text-secondary); font-size: clamp(1rem, 2vw, 1.125rem); line-height: 1.7; }
+  .article-section { padding-top: clamp(2rem, 5vw, 3.5rem); }
+  .article-section h2 { margin-bottom: 1rem; color: var(--color-text-primary); font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.035em; line-height: 1.2; }
+  .article-section p { max-width: 66ch; margin-top: 1rem; color: var(--color-text-secondary); font-size: 1rem; line-height: 1.8; }
+  .article-visual { position: relative; min-height: clamp(13rem, 30vw, 20rem); overflow: hidden; margin: clamp(2rem, 5vw, 3rem) clamp(-1rem, -2vw, -2rem) 0; border: 1px solid var(--color-border); border-radius: 1.25rem; background: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface-raised)); box-shadow: var(--shadow-card); }
+  .article-visual span { position: absolute; display: block; border: 1px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-border)); background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
+  .article-visual span:nth-child(1) { width: 44%; aspect-ratio: 1; left: 10%; top: 16%; border-radius: 50%; }
+  .article-visual span:nth-child(2) { width: 48%; height: 28%; right: 8%; bottom: 15%; border-radius: 999px; transform: rotate(-8deg); }
+  .article-visual span:nth-child(3) { width: 2px; height: 72%; left: 58%; top: 14%; background: var(--color-accent); transform: rotate(28deg); }
+  .article-visual-space span:nth-child(1) { border-radius: .75rem; transform: rotate(8deg); }
+  .article-visual-form span:nth-child(2) { border-radius: 1rem; transform: rotate(6deg); }
+  .pull-note { max-width: 29rem; margin: 2.5rem auto 0; padding: 1.25rem 1.5rem; border-left: 3px solid var(--color-accent); color: var(--color-text-primary); font-size: 1.05rem; font-weight: 600; line-height: 1.5; }
+  .promo-column { display: grid; align-self: stretch; gap: 0; }
+  .promo-column-left { margin-top: 7rem; }
+  .promo-stage { min-height: min(78vh, 42rem); padding-block: 1rem; }
+  .promo-stage-later { margin-top: 30vh; }
+  .promo-stage .promo-panel { position: sticky; top: 7rem; opacity: 0; transition: opacity 380ms ease, translate 420ms cubic-bezier(.22,.75,.25,1), border-color 180ms ease; }
+  .promo-from-left .promo-panel { translate: -1.25rem 0; }
+  .promo-from-right .promo-panel { translate: 1.25rem 0; }
+  .promo-stage.is-visible .promo-panel { opacity: 1; translate: 0 0; }
+  .promo-panel { min-height: 11rem; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem; overflow: hidden; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface-raised); box-shadow: var(--shadow-card); color: var(--color-text-primary); text-decoration: none; }
+  .promo-panel-tall { min-height: 18rem; }
+  .promo-panel-short { min-height: 8rem; }
+  .promo-panel span, .promo-panel small { color: var(--color-text-muted); font-size: .6875rem; letter-spacing: .07em; text-transform: uppercase; }
+  .promo-panel strong { margin-block: .45rem; font-size: 1rem; line-height: 1.25; }
+  .promo-panel small { color: var(--color-accent); text-transform: none; }
+  .promo-panel:hover { border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border)); }
+  @media (max-width: 960px) { .article-grid { grid-template-columns: minmax(0, 42rem); } .promo-column { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0; } .promo-column-left { order: 2; } .promo-column-right { order: 3; } .promo-stage, .promo-stage-later { min-height: auto; margin-top: 0; padding: 0; } .promo-stage .promo-panel { position: static; min-height: 9rem; opacity: 1; translate: 0 0; } }
+  @media (max-width: 560px) { .promo-column { grid-template-columns: 1fr; } .article-visual { margin-inline: 0; } }
+  @media (prefers-reduced-motion: reduce) { .promo-stage .promo-panel { transition: border-color 180ms ease; translate: 0 0; } }
+</style>
+
+<script>
+  const promoStages = Array.from(document.querySelectorAll<HTMLElement>("[data-promo-stage]"));
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-visible", entry.isIntersecting));
+    }, { rootMargin: "-8% 0px -18%", threshold: 0.06 });
+    promoStages.forEach((stage) => observer.observe(stage));
+  } else {
+    promoStages.forEach((stage) => stage.classList.add("is-visible"));
+  }
+</script>

@@ -1,0 +1,319 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+import EffectToggle from "./EffectToggle.astro";
+import { menuNavigation, primaryNavigation } from "../../../data/navigation";
+---
+
+<div
+  id="site-menu"
+  data-menu-panel
+  class="hidden liquid-glass border-t border-border bg-surface-raised"
+>
+  <!-- DESKTOP POINTER -->
+
+  <span
+    data-menu-pointer
+    class="liquid-menu-pointer"
+    aria-hidden="true"
+  ></span>
+
+
+  <div class="menu-panel-inner">
+
+    <!-- MOBILE PRIMARY NAV -->
+
+    <div class="phone-primary-nav">
+      {
+        primaryNavigation.map((link) => (
+          <a
+            href={link.href}
+            class="menu-link"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+
+    <!-- EXPLORE -->
+
+    <section aria-labelledby="menu-explore-title">
+      <h2 id="menu-explore-title" class="menu-section-title">Explore</h2>
+
+      <div class="menu-link-grid">
+        {
+          menuNavigation.map((link) => (
+            <a href={link.href} class="menu-link">
+              {link.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+
+    <!-- SETTINGS -->
+
+    <section class="menu-settings" aria-labelledby="menu-settings-title">
+      <h2 id="menu-settings-title" class="menu-section-title">Settings</h2>
+
+      <div class="visual-settings">
+        <p class="visual-settings-label">Visuals</p>
+
+        <div class="settings-controls">
+          <ThemeToggle />
+          <EffectToggle />
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+
+<style>
+  /* =========================================================
+     MOBILE PRIMARY NAV
+     ========================================================= */
+
+  .phone-primary-nav {
+    display: none;
+  }
+
+  .menu-panel-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .menu-section-title,
+  .visual-settings-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1rem;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .menu-link-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem;
+    margin-top: 0.625rem;
+  }
+
+  .menu-link {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+
+  .menu-link:hover {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+  }
+
+
+  /* =========================================================
+     SETTINGS
+     ========================================================= */
+
+  .menu-settings {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .visual-settings {
+    margin-top: 0.75rem;
+    padding: 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  }
+
+  .settings-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.625rem;
+  }
+
+  :global(.settings-control) {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.625rem;
+    color: var(--color-text-secondary);
+    background: var(--color-surface-raised);
+    font-size: 0.8125rem;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+
+  :global(.settings-control:hover) {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
+  }
+
+
+  /* =========================================================
+     DESKTOP / TABLET
+     ========================================================= */
+
+  @media (min-width: 601px) {
+
+    /*
+     * =======================================================
+     * PANEL
+     * =======================================================
+     *
+     * MenuPanel owns its own geometry.
+     * Liquid Glass must not alter this.
+     */
+
+    :global([data-menu-panel]) {
+      position: absolute;
+
+      top: calc(100% + 0.75rem);
+
+      right:
+        max(
+          1rem,
+          calc((100vw - 1400px) / 2)
+        );
+
+      width: 23rem;
+
+      z-index: 50;
+
+      border: 1px solid var(--color-border);
+
+      border-radius: 0.75rem;
+
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.10);
+
+      --menu-pointer-x:
+        calc(100% - 1.75rem);
+
+      /*
+       * The pointer extends outside the panel.
+       */
+
+      overflow: visible;
+    }
+
+
+    /*
+     * =======================================================
+     * POINTER
+     * =======================================================
+     *
+     * Real child element.
+     *
+     * It is intentionally NOT a Liquid Glass element.
+     * Liquid Glass cannot position or transform it.
+     */
+
+    :global([data-menu-pointer]) {
+      position: absolute;
+
+      top: -0.55rem;
+
+      left:
+        calc(
+          var(--menu-pointer-x) - 0.55rem
+        );
+
+      width: 1.1rem;
+      height: 1.1rem;
+
+      border-top:
+        1px solid var(--color-border);
+
+      border-left:
+        1px solid var(--color-border);
+
+      border-radius:
+        0.3rem 0 0 0;
+
+      background:
+        var(--color-surface-raised);
+
+      transform:
+        rotate(45deg);
+
+      pointer-events: none;
+
+      z-index: 100;
+    }
+  }
+
+
+  /* =========================================================
+     PHONE
+     ========================================================= */
+
+  @media (max-width: 600px) {
+
+    .phone-primary-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+
+    :global([data-menu-panel]) {
+      position: absolute;
+
+      top: calc(100% + 0.5rem);
+
+      left: 1rem;
+      right: 1rem;
+
+      width: auto;
+
+      z-index: 50;
+
+      border: 1px solid var(--color-border);
+
+      border-radius: 0.75rem;
+
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .menu-link-grid,
+    .settings-controls {
+      grid-template-columns: 1fr;
+    }
+
+
+    /*
+     * No pointer on phone.
+     */
+
+    :global([data-menu-pointer]) {
+      display: none;
+    }
+  }
+</style>

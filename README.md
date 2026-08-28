@@ -16,15 +16,22 @@ Then open the printed local URL (usually `http://localhost:4321`).
 
 ```
 src/
-  layouts/BaseLayout.astro   → <head>, theme-init script, header/footer shell
-  components/Header.astro    → nav, search button (placeholder), theme toggle
-  components/Footer.astro    → footer links, legal links, copyright
-  styles/global.css          → design tokens (§10 DESIGN_SYSTEM.md), base styles,
-                                reduced-motion handling
-  pages/index.astro          → homepage
+  pages/                     → file-based routes; pages compose layouts and sections
+  layouts/BaseLayout.astro   → document shell, metadata, theme initialization
+  components/
+    layout/                  → site-wide header/footer and header-only components
+    home/                    → homepage sections and their private components
+    effects/                 → reusable visual effects and their client runtime
+  scripts/                   → page-global client behavior
+  styles/                    → global tokens, base styles, and effect styles
 public/
-  favicon.svg                → placeholder, swap for real branding later
+  favicon.svg                → directly served static asset
 ```
+
+Components are organized by ownership rather than by generic labels such as
+`elements` or `sections`. A feature folder may contain its own supporting
+components (for example, `home/hero`), while cross-page shell components stay
+under `components/layout`.
 
 ## Theming
 

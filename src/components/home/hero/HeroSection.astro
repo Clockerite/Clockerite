@@ -1,0 +1,151 @@
+---
+import Badges from "./Badges.astro";
+import ContactLinks from "./ContactLinks.astro";
+import Description from "./Description.astro";
+import Identity from "./Identity.astro";
+import Profile from "./Profile.astro";
+import Search from "./Search.astro";
+import SkillBadges from "./SkillBadges.astro";
+import SocialLinks from "./SocialLinks.astro";
+---
+
+<section
+  class="intro-section relative overflow-hidden"
+  aria-labelledby="hero-title"
+>
+  <div class="intro-container">
+    <div class="hero-layout">
+      <div class="hero-profile"><Profile /></div>
+      <div class="hero-social"><SocialLinks /></div>
+      <div class="hero-identity"><Identity /></div>
+      <div class="hero-badges"><Badges /></div>
+      <div class="hero-skill-badges"><SkillBadges /></div>
+      <div class="hero-search"><Search /></div>
+      <div class="hero-description"><Description /></div>
+      <div class="hero-contact"><ContactLinks /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro-container {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+
+    padding-inline: var(--site-gutter);
+    padding-top: 3rem;
+    padding-bottom: 3.5rem;
+
+    box-sizing: border-box;
+  }
+
+  .hero-layout {
+    position: relative;
+    width: 100%;
+    min-height: 610px;
+  }
+
+  .hero-profile,
+  .hero-social,
+  .hero-identity,
+  .hero-badges,
+  .hero-skill-badges,
+  .hero-search,
+  .hero-description,
+  .hero-contact {
+    position: absolute;
+    left: 0;
+  }
+
+  .hero-profile { top: 0; }
+  .hero-social { top: 190px; }
+  .hero-identity { top: 255px; }
+  .hero-badges { top: 360px; }
+  .hero-skill-badges { top: 420px; left: -5px; }
+  .hero-description { top: 460px; left: 2px; }
+  .hero-contact { top: 575px; left: 2px; }
+
+  .hero-search {
+    top: 315px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  @media (max-width: 950px) {
+    .intro-container {
+      padding-inline: var(--site-gutter);
+      padding-top: 2rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .hero-layout {
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-profile,
+    .hero-social,
+    .hero-identity,
+    .hero-search,
+    .hero-description,
+    .hero-contact,
+    .hero-skill-badges {
+      position: relative;
+      top: auto;
+      left: auto;
+    }
+
+    .hero-profile { order: 1; }
+
+    .hero-social {
+      order: 2;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .hero-identity {
+      order: 3;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .hero-badges { display: none; }
+
+    .hero-search {
+      order: 4;
+      transform: none;
+      margin-top: 1.5rem;
+    }
+
+    .hero-description {
+      order: 5;
+      width: 100%;
+      max-width: 32rem;
+      margin-top: 1rem;
+      display: block;
+    }
+
+    .hero-contact {
+      order: 6;
+      width: 100%;
+      margin-top: 1.25rem;
+    }
+
+    .hero-skill-badges {
+      order: 7;
+      width: 100%;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 3px solid rgba(37, 99, 235, 0.3);
+    }
+
+    :global([data-theme="dark"]) .hero-skill-badges {
+      border-top-color: rgba(139, 92, 246, 0.3);
+    }
+  }
+</style>

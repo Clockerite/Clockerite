@@ -1,0 +1,25 @@
+---
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+---
+
+<section class="destination" aria-labelledby="destination-title">
+  <div class="destination-panel">
+    <p>Clockerite</p>
+    <h1 id="destination-title" class="page-title-gradient">{title}</h1>
+    <div class="destination-rule"></div>
+    <p class="destination-copy">{description}</p>
+    <a href="/#discover">Return to Discover →</a>
+  </div>
+</section>
+
+<style>
+  .destination { min-height: 70vh; display: grid; place-items: center; padding: clamp(3rem, 8vw, 7rem) var(--site-gutter); background: var(--color-background); }
+  .destination-panel { width: min(100%, 42rem); padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid var(--color-border); border-radius: 1.25rem; background: var(--color-surface-raised); box-shadow: var(--shadow-card); }
+  .destination-panel > p:first-child { color: var(--color-accent); font-size: .6875rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+  h1 { margin-top: .5rem; font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 650; letter-spacing: -.05em; line-height: 1; }
+  .destination-rule { height: 1px; margin-block: 1.5rem; background: var(--color-border); }
+  .destination-copy { max-width: 55ch; color: var(--color-text-secondary); line-height: 1.65; }
+  a { display: inline-flex; min-height: 2.75rem; align-items: center; margin-top: 1.5rem; color: var(--color-accent); font-size: .875rem; font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: .2rem; }
+</style>

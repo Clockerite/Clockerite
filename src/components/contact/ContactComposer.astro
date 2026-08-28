@@ -1,0 +1,550 @@
+---
+import AttachmentControls from "./AttachmentControls.astro";
+import MailCharacter from "./MailCharacter.astro";
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+
+<section class="contact-stage" aria-labelledby="contact-title">
+  <div class="composer-stack">
+    <MailCharacter />
+
+    <div class="contact-composer">
+    <header class="composer-header">
+      <div>
+        <p class="composer-kicker">Clockerite mail</p>
+        <h1 id="contact-title" class="composer-title page-title-gradient">New message</h1>
+      </div>
+
+      <a href="/" class="composer-close" aria-label="Close composer and return home">
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </a>
+    </header>
+
+    <form
+      class="composer-form"
+      data-contact-form
+      action="/api/contact"
+      method="post"
+      enctype="multipart/form-data"
+    >
+      <div class="composer-row recipient-row">
+        <span id="recipient-label" class="composer-label">To</span>
+
+        <div
+          class="recipient-options"
+          role="radiogroup"
+          aria-labelledby="recipient-label"
+        >
+          <label class="recipient-option">
+            <input
+              type="radio"
+              name="recipient"
+              value="mail"
+              checked
+            />
+            <span>
+              <strong>General</strong>
+              <small>mail@clockerite.com</small>
+            </span>
+          </label>
+
+          <label class="recipient-option">
+            <input
+              type="radio"
+              name="recipient"
+              value="support"
+            />
+            <span>
+              <strong>Support</strong>
+              <small>support@clockerite.com</small>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="sender-fields">
+        <label>
+          <span>Name</span>
+          <input name="senderName" autocomplete="name" maxlength="100" required />
+        </label>
+        <label>
+          <span>Mail</span>
+          <input name="senderEmail" type="email" autocomplete="email" maxlength="254" required />
+        </label>
+      </div>
+
+      <div class="composer-row subject-row">
+        <label for="contact-subject" class="composer-label">Subject</label>
+        <input
+          id="contact-subject"
+          name="subject"
+          type="text"
+          autocomplete="off"
+          placeholder="What would you like to talk about?"
+          maxlength="200"
+          required
+        />
+      </div>
+
+      <div class="message-field">
+        <label for="contact-message" class="sr-only">Message</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          placeholder="Write your message…"
+          rows="12"
+          maxlength="10000"
+          required
+        ></textarea>
+      </div>
+
+      <input class="contact-honeypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      {turnstileSiteKey && (
+        <div
+          class="cf-turnstile"
+          data-sitekey={turnstileSiteKey}
+          data-action="contact_mail"
+          data-callback="clockeriteTurnstileReady"
+          data-expired-callback="clockeriteTurnstileUnavailable"
+          data-error-callback="clockeriteTurnstileUnavailable"
+        ></div>
+      )}
+
+      <footer class="composer-footer">
+        <div class="composer-actions">
+          <button type="submit" class="send-button" disabled aria-describedby="send-status">
+            Send
+            <svg
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+          </button>
+
+          <AttachmentControls />
+        </div>
+
+        <p id="send-status" class="send-status">
+          {turnstileSiteKey ? "Complete the security check to send." : "Messages are temporarily unavailable."}
+        </p>
+      </footer>
+    </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-stage {
+    min-height: calc(100dvh - 10rem);
+    display: grid;
+    place-items: center;
+    padding: clamp(2rem, 7vw, 6rem) var(--site-gutter);
+    background:
+      radial-gradient(
+        circle at 50% 5%,
+        color-mix(in srgb, var(--color-accent) 10%, transparent),
+        transparent 38rem
+      ),
+      var(--color-background);
+  }
+
+  .composer-stack {
+    width: min(100%, 44rem);
+  }
+
+  .contact-composer {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 1.25rem;
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .composer-header {
+    min-height: 4.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem 1rem 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+    background:
+      linear-gradient(
+        115deg,
+        color-mix(in srgb, var(--color-accent) 11%, var(--color-surface-raised)),
+        var(--color-surface-raised) 55%
+      );
+  }
+
+  .composer-kicker {
+    color: var(--color-accent);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1rem;
+    text-transform: uppercase;
+  }
+
+  .composer-title {
+    margin-top: 0.125rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .composer-close {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    flex: none;
+    place-items: center;
+    border-radius: 9999px;
+    color: var(--color-text-muted);
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+
+  .composer-close:hover {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+  }
+
+  .composer-row {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0.75rem 1.25rem;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .composer-label {
+    color: var(--color-text-muted);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1rem;
+    text-transform: uppercase;
+  }
+
+  .recipient-row {
+    padding-block: 1.125rem;
+  }
+
+  .sender-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-border);
+  }
+
+  .sender-fields label {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-surface-raised);
+    transition: box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .sender-fields label:hover,
+  .sender-fields label:focus-within {
+    background: color-mix(in srgb, var(--color-accent) 4%, var(--color-surface-raised));
+    box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-accent) 65%, transparent);
+  }
+
+  .sender-fields span {
+    color: var(--color-text-muted);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sender-fields input {
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: 0.8125rem;
+  }
+
+  .contact-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .cf-turnstile { padding: 0.75rem 1.25rem 0; }
+
+  .recipient-options {
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .recipient-option {
+    min-width: 0;
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .recipient-option:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+
+  .recipient-option:has(input:checked) {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-border));
+    background: color-mix(in srgb, var(--color-accent) 9%, var(--color-surface));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 28%, transparent);
+  }
+
+  .recipient-option:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .recipient-option input {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+    accent-color: var(--color-accent);
+  }
+
+  .recipient-option span {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .recipient-option strong {
+    color: var(--color-text-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .recipient-option small {
+    overflow-wrap: anywhere;
+    color: var(--color-text-muted);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+  }
+
+  .subject-row input {
+    width: 100%;
+    margin-top: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+  }
+
+  .subject-row:focus-within {
+    box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-accent) 65%, transparent);
+  }
+
+  .subject-row input::placeholder,
+  .message-field textarea::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .message-field {
+    padding: 1rem 1.25rem;
+  }
+
+  .message-field textarea {
+    width: 100%;
+    min-height: 14rem;
+    display: block;
+    resize: vertical;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .composer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .composer-actions {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .send-button {
+    min-width: 6.5rem;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .send-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .send-status {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+  }
+
+  @media (max-width: 600px) {
+    .contact-stage {
+      min-height: auto;
+      place-items: start center;
+      padding: 1rem;
+    }
+
+    .contact-composer {
+      border-radius: 1rem;
+    }
+
+    .composer-header,
+    .composer-row,
+    .message-field,
+    .composer-footer {
+      padding-inline: 1rem;
+    }
+
+    .sender-fields {
+      grid-template-columns: 1fr;
+    }
+
+    .composer-row {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+    }
+
+    .subject-row {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 0.35rem;
+    }
+
+    .subject-row input {
+      min-width: 0;
+      white-space: normal;
+    }
+
+    .recipient-option {
+      flex: 1 1 12rem;
+    }
+
+    .message-field textarea {
+      min-height: 14rem;
+    }
+
+    .composer-footer {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .composer-actions {
+      width: 100%;
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>
+
+{turnstileSiteKey && (
+  <script is:inline>
+    window.clockeriteTurnstileReady = function () {
+      var button = document.querySelector("[data-contact-form] .send-button");
+      if (button) button.disabled = false;
+      var status = document.querySelector("[data-contact-form] .send-status");
+      if (status) status.textContent = "Ready to send.";
+    };
+    window.clockeriteTurnstileUnavailable = function () {
+      var button = document.querySelector("[data-contact-form] .send-button");
+      if (button) button.disabled = true;
+      var status = document.querySelector("[data-contact-form] .send-status");
+      if (status) status.textContent = "Complete the security check to send.";
+    };
+  </script>
+)}
+{turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  const contactForm = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const sendButton = contactForm?.querySelector<HTMLButtonElement>(".send-button");
+  const sendStatus = contactForm?.querySelector<HTMLElement>(".send-status");
+
+  contactForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!sendButton || !sendStatus) return;
+
+    sendButton.disabled = true;
+    sendStatus.textContent = "Sending securely…";
+
+    try {
+      const response = await fetch(contactForm.action, { method: "POST", body: new FormData(contactForm) });
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok) throw new Error(result?.error?.message ?? "Your message could not be sent.");
+
+      contactForm.reset();
+      contactForm.dispatchEvent(new Event("contact-form-reset"));
+      sendStatus.textContent = "Message received.";
+    } catch (error) {
+      sendStatus.textContent = error instanceof Error ? error.message : "Your message could not be sent.";
+    } finally {
+      sendButton.disabled = true;
+      (window as typeof window & { turnstile?: { reset: () => void } }).turnstile?.reset();
+    }
+  });
+</script>

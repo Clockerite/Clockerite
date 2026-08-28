@@ -1,0 +1,134 @@
+---
+import type { BlogPostPreview } from "../../data/blog";
+
+interface Props {
+  post: BlogPostPreview;
+}
+
+const { post } = Astro.props;
+const displayDate = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+}).format(new Date(`${post.date}T00:00:00`));
+---
+
+<article
+  id={post.slug}
+  class="blog-card"
+  data-blog-card
+  data-search={`${post.title} ${post.excerpt} ${post.category}`.toLowerCase()}
+  data-category={post.category}
+>
+  <div class="blog-card-meta">
+    <span>{post.category}</span>
+    <span aria-hidden="true">·</span>
+    <span>{post.readingTime}</span>
+  </div>
+
+  <h2>{post.title}</h2>
+  <p>{post.excerpt}</p>
+
+  <footer class="blog-card-footer">
+    <a class="read-label" href={`/blog/${post.slug}/`}>Read</a>
+    <time datetime={post.date}>{displayDate}</time>
+  </footer>
+</article>
+
+<style>
+  .blog-card {
+    --category-color: var(--color-accent);
+    position: relative;
+    overflow: hidden;
+    scroll-margin-top: 7rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-card);
+  }
+
+  .blog-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 2.65rem 2.65rem 0 0;
+    border-color: var(--category-color) transparent transparent transparent;
+  }
+
+  .blog-card[data-category="Scripting"] { --category-color: #c43b78; }
+  .blog-card[data-category="Building"] { --category-color: #3b82f6; }
+  .blog-card[data-category="Modeling"] { --category-color: #a76ad4; }
+  .blog-card[data-category="UI/UX"] { --category-color: #2da772; }
+
+  .blog-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-text-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1rem;
+    text-transform: uppercase;
+    padding-left: 0.875rem;
+  }
+
+  h2 {
+    margin-top: 0.75rem;
+    color: var(--color-text-primary);
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  p {
+    max-width: 62ch;
+    margin-top: 0.75rem;
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .blog-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .read-label {
+    color: var(--color-accent);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .read-label:hover {
+    color: color-mix(in srgb, var(--color-accent) 78%, var(--color-text-primary));
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
+
+  .read-label:focus-visible {
+    border-radius: 0.2rem;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  time {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    opacity: 0.72;
+  }
+
+</style>

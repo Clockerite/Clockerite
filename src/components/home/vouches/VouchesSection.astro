@@ -1,0 +1,105 @@
+---
+import VouchCard from "./VouchCard.astro";
+import { vouches } from "../../../data/vouches";
+---
+
+<section
+  id="vouches"
+  class="scroll-mt-28 border-y border-border bg-surface py-16 sm:py-20"
+  aria-labelledby="vouches-title"
+>
+  <div class="site-container max-w-6xl">
+    <h2
+      id="vouches-title"
+      class="text-xl font-semibold tracking-tight text-accent sm:text-2xl"
+    >
+      <a href="/vouches/" class="transition-opacity hover:opacity-75">Vouches</a>
+    </h2>
+
+    <div class="mt-7 sm:mt-8">
+      <div id="vouches-track" class="grid items-stretch gap-4 sm:gap-5 md:grid-cols-2">
+        {
+          vouches.map((vouch, index) => (
+            <div data-vouch={index} class="hidden h-full">
+              <VouchCard vouch={vouch} href={`/vouches/#${vouch.id}`} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-vouch]")
+  );
+
+  if (cards.length > 1) {
+    let current = 0;
+    let intervalId: number | undefined;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktopLayout = window.matchMedia("(min-width: 768px)");
+    const track = document.querySelector<HTMLElement>("#vouches-track");
+
+    function normalizeCurrentIndex() {
+      current %= cards.length;
+
+      if (desktopLayout.matches) {
+        current = Math.floor(current / 2) * 2;
+      }
+    }
+
+    function updateVouches() {
+      normalizeCurrentIndex();
+
+      cards.forEach((card) => {
+        card.classList.add("hidden");
+      });
+
+      if (desktopLayout.matches) {
+        cards[current]?.classList.remove("hidden");
+        cards[(current + 1) % cards.length]?.classList.remove("hidden");
+      } else {
+        cards[current]?.classList.remove("hidden");
+      }
+    }
+
+    updateVouches();
+
+    function showNextVouches() {
+      normalizeCurrentIndex();
+
+      current =
+        (current + (desktopLayout.matches ? 2 : 1)) % cards.length;
+
+      updateVouches();
+    }
+
+    function startRotation() {
+      if (reduceMotion.matches || intervalId !== undefined) return;
+
+      intervalId = window.setInterval(showNextVouches, 7000);
+    }
+
+    function stopRotation() {
+      if (intervalId === undefined) return;
+
+      window.clearInterval(intervalId);
+      intervalId = undefined;
+    }
+
+    track?.addEventListener("mouseenter", stopRotation);
+    track?.addEventListener("mouseleave", startRotation);
+    track?.addEventListener("focusin", stopRotation);
+    track?.addEventListener("focusout", startRotation);
+    reduceMotion.addEventListener("change", () => {
+      stopRotation();
+      startRotation();
+    });
+
+    desktopLayout.addEventListener("change", updateVouches);
+    startRotation();
+  }
+</script>
