@@ -7,7 +7,7 @@ import { discoverDestinations } from "../../data/navigation";
   class="border-t border-border bg-surface py-16 sm:py-20 lg:py-24"
   aria-labelledby="featured-title"
 >
-  <div class="site-container max-w-6xl">
+  <div class="site-container">
 
     <div class="border-b border-border pb-7 sm:pb-8">
 
@@ -26,11 +26,14 @@ import { discoverDestinations } from "../../data/navigation";
           <a
             href={item.href}
             class:list={[
-              "group flex min-h-64 flex-col justify-between rounded-2xl border border-border bg-surface-raised p-6 shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[var(--shadow-raised)] sm:p-7 lg:col-span-3",
-              item.featured && "sm:col-span-2 lg:col-span-7 lg:min-h-[22rem]",
+              "group relative isolate overflow-hidden flex min-h-56 flex-col justify-between rounded-2xl border border-border bg-surface-raised p-6 shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[var(--shadow-raised)] sm:p-7",
+              item.featured && "lg:col-span-7 lg:min-h-[22rem]",
+              !item.featured && item.label !== "Content" && "lg:col-span-3",
               item.label === "Content" && "lg:col-span-5 lg:min-h-[22rem]",
             ]}
           >
+            {item.featured && <div class="orbit" aria-hidden="true"><i></i></div>}
+            {item.label === "Content" && <div class="film" aria-hidden="true"><i></i></div>}
             <p class="text-xs font-medium uppercase tracking-[0.2em] text-text-muted">
               {item.category}
             </p>
@@ -57,3 +60,16 @@ import { discoverDestinations } from "../../data/navigation";
 
   </div>
 </section>
+
+<style>
+  .orbit,.film { position:absolute; z-index:-1; right:9%; top:2rem; width:clamp(5rem,10vw,8rem); aspect-ratio:1; color:var(--color-accent); transition:transform .3s ease; pointer-events:none }
+  .orbit,.orbit::before,.orbit::after { border:1px solid currentColor; border-radius:50% }
+  .orbit::before,.orbit::after { content:""; position:absolute; inset:30% -20%; transform:rotate(-32deg) }
+  .orbit::after { transform:rotate(32deg) }
+  .orbit i { position:absolute; inset:30%; border-radius:50%; background:linear-gradient(135deg,var(--color-accent),var(--color-accent-secondary)) }
+  .film { top:3rem; aspect-ratio:1.6; border-radius:1rem; background:linear-gradient(135deg,var(--color-accent),var(--color-accent-secondary)); transform:rotate(-8deg); box-shadow: .45rem .45rem color-mix(in srgb,currentColor 25%,transparent),.9rem .9rem color-mix(in srgb,currentColor 12%,transparent) }
+  .film i { position:absolute; inset:32% 38%; background:white; clip-path:polygon(0 0,100% 50%,0 100%) }
+  a:is(:hover,:focus-visible) :is(.orbit,.film) { transform:rotate(5deg) }
+  a:has(.film,.orbit) > div:last-child { margin-top:9rem }
+  @media(max-width:1023px){ a:has(.film,.orbit) > div:last-child { margin-top:6rem } .orbit,.film { width:4.5rem } }
+</style>

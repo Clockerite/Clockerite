@@ -11,7 +11,7 @@ import BlogCard from "./BlogCard.astro";
       </div>
       <label class="blog-search liquid-glass">
         <span class="sr-only">Search blog posts</span>
-        <input type="search" placeholder="Search Clockerite..." autocomplete="off" data-blog-search />
+        <input type="search" placeholder="Search posts…" autocomplete="off" data-blog-search />
         <span class="blog-search-icon liquid-search-button" aria-hidden="true">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
         </span>
@@ -38,7 +38,7 @@ import BlogCard from "./BlogCard.astro";
         {blogPosts.map((post) => <BlogCard post={post} />)}
 
         <div class="empty-results hidden" data-empty-results>
-          <h2>No matching notes</h2>
+          <h2>No matching posts</h2>
           <p>Try another search or choose a different category.</p>
         </div>
       </div>
@@ -46,12 +46,12 @@ import BlogCard from "./BlogCard.astro";
       <aside class="recent-posts" aria-labelledby="recent-posts-title">
         <h2 id="recent-posts-title">Recent</h2>
 
-        <nav class="recent-stream" aria-label="Recent blog post previews" data-recent-stream>
+        <nav class="recent-stream" aria-label="Recent articles" data-recent-stream>
           <ol>
             {
               blogPosts.map((post, index) => (
                 <li>
-                  <a href={`#${post.slug}`}>
+                  <a href={`/blog/${post.slug}/`}>
                     <span>{String(index + 1).padStart(2, "0")}</span>
                     {post.title}
                   </a>
@@ -81,7 +81,7 @@ import BlogCard from "./BlogCard.astro";
 
   .blog-header {
     display: grid;
-    grid-template-columns: minmax(0, 44rem) minmax(14rem, 19rem);
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem);
     align-items: center;
     justify-content: start;
     gap: clamp(2rem, 5vw, 4rem);
@@ -246,7 +246,7 @@ import BlogCard from "./BlogCard.astro";
 
   .blog-layout {
     display: grid;
-    grid-template-columns: minmax(0, 44rem) minmax(14rem, 19rem);
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem);
     align-items: start;
     justify-content: start;
     gap: clamp(2rem, 5vw, 4rem);
@@ -380,14 +380,14 @@ import BlogCard from "./BlogCard.astro";
 
     .post-feed {
       width: 100%;
-      max-width: 42rem;
+
       margin-inline: auto;
     }
 
     .recent-posts {
       position: static;
       width: 100%;
-      max-width: 42rem;
+
       margin-inline: auto;
     }
 

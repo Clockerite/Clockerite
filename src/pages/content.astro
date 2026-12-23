@@ -11,7 +11,6 @@ import { videos } from "../data/content";
   <section class="content-library" aria-labelledby="content-title">
     <div class="content-container">
       <header class="content-header">
-        <p class="content-label">Clockerite library</p>
         <h1 id="content-title" class="page-title-gradient">Content</h1>
       </header>
 
@@ -41,23 +40,7 @@ import { videos } from "../data/content";
     border-bottom: 1px solid var(--color-border);
   }
 
-  .content-label {
-    color: var(--color-accent);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    line-height: 1rem;
-    text-transform: uppercase;
-  }
-
-  .content-header h1 {
-    margin-top: 0.375rem;
-    color: var(--color-text-primary);
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-  }
+  .video-grid > :only-child { max-width: 58rem; }
 
   .video-grid {
     display: grid;

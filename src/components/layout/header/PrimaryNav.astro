@@ -7,6 +7,7 @@ import { primaryNavigation } from "../../../data/navigation";
     primaryNavigation.map((link) => (
       <a
         href={link.href}
+        aria-current={Astro.url.pathname.startsWith(link.href) ? "page" : undefined}
         class="whitespace-nowrap text-sm text-text-secondary transition-colors hover:text-text-primary"
       >
         {link.label}
@@ -16,6 +17,7 @@ import { primaryNavigation } from "../../../data/navigation";
 </div>
 
 <style>
+  [aria-current] { color:var(--color-accent); text-decoration:underline 2px; text-underline-offset:.5rem }
   .primary-nav {
     display: flex;
     align-items: center;

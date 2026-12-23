@@ -4,7 +4,7 @@ interface Props { media: ShopMedia; title: string; compact?: boolean; }
 const { media, title, compact = false } = Astro.props;
 ---
 <div class:list={["product-art",`product-art--${media.variant}`,{compact}]} style={`--art-accent:${media.accent}`} role="img" aria-label={`Temporary preview for ${title}: ${media.label}`}>
-  <span class="art-label">Temporary preview · {media.label}</span>
+  <span class="art-label">{media.label}</span>
   <div class="scene" aria-hidden="true">
     <div class="scene-back"></div>
     <div class="scene-object"><i></i><i></i><i></i><i></i><i></i></div>

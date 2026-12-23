@@ -9,7 +9,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="portfolio-container">
       <header class="portfolio-header">
         <div>
-          <p>Selected work · experiments in progress</p>
           <h1 id="portfolio-title" class="page-title-gradient">Portfolio</h1>
         </div>
         <span class="portfolio-count">{String(portfolioProjects.length).padStart(2, "0")} pieces</span>
@@ -18,7 +17,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         {portfolioProjects.map((project, index) => <ProjectCard project={project} index={index} />)}
       </div>
       <footer class="portfolio-footer">
-        <p>These entries are temporary design content while full case studies are prepared.</p>
+        <p><a href="/projects/">Browse project notes →</a></p>
         <a href="/contact/">Start a conversation <span aria-hidden="true">→</span></a>
       </footer>
     </div>

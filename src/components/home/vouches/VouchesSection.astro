@@ -5,22 +5,22 @@ import { vouches } from "../../../data/vouches";
 
 <section
   id="vouches"
-  class="scroll-mt-28 border-y border-border bg-surface py-16 sm:py-20"
+  class="scroll-mt-28 border-t border-border bg-surface py-16 sm:py-20"
   aria-labelledby="vouches-title"
 >
-  <div class="site-container max-w-6xl">
+  <div class="site-container">
     <h2
       id="vouches-title"
       class="text-xl font-semibold tracking-tight text-accent sm:text-2xl"
     >
-      <a href="/vouches/" class="transition-opacity hover:opacity-75">Vouches</a>
+      <a href="/vouches/" class="transition-opacity hover:opacity-75">Vouches <span class="text-base" aria-hidden="true">↗</span></a>
     </h2>
 
     <div class="mt-7 sm:mt-8">
       <div id="vouches-track" class="grid items-stretch gap-4 sm:gap-5 md:grid-cols-2">
         {
           vouches.map((vouch, index) => (
-            <div data-vouch={index} class="hidden h-full">
+            <div data-vouch={index} class:list={["h-full", index === 1 ? "hidden md:block" : index > 1 && "hidden"]}>
               <VouchCard vouch={vouch} href={`/vouches/#${vouch.id}`} />
             </div>
           ))
@@ -55,6 +55,7 @@ import { vouches } from "../../../data/vouches";
       normalizeCurrentIndex();
 
       cards.forEach((card) => {
+        card.classList.remove("md:block");
         card.classList.add("hidden");
       });
 

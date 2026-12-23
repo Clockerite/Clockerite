@@ -20,6 +20,7 @@ export const menuNavigation: NavigationItem[] = [
   { href: "/content/", label: "Content" },
   { href: "/projects/", label: "Projects" },
   { href: "/about/", label: "About" },
+  { href: "/contact/", label: "Contact" },
   { href: "/vouches/", label: "Vouches" },
 ];
 
@@ -38,7 +39,7 @@ export const discoverDestinations: DiscoverDestination[] = [
     label: "Content",
     category: "Explore",
     description:
-      "The growing library for writing, tutorials, resources, media, and other published work.",
+      "Watch videos right here on Clockerite.",
     cta: "Explore content",
   },
   {
@@ -77,5 +78,5 @@ export const discoverDestinations: DiscoverDestination[] = [
 
 export const footerNavigation: NavigationItem[] = [
   ...primaryNavigation,
-  ...menuNavigation.filter((item) => item.label !== "Vouches"),
+  ...menuNavigation,
 ];
